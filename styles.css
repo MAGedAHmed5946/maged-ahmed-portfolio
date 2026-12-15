@@ -27,6 +27,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -44,6 +46,7 @@ body {
   background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
   min-height: 100vh;
   overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -210,13 +213,17 @@ body {
 }
 
 .hero-content {
+  width: 100%;
   max-width: 820px;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
+  max-width: 100%;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   background: rgba(56, 189, 248, 0.1);
@@ -466,7 +473,7 @@ body {
 /* Projects Grid */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
 }
 
@@ -592,7 +599,7 @@ body {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.25rem;
   margin-bottom: 2.5rem;
 }
@@ -640,7 +647,7 @@ body {
 
 .experience-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
 }
 
@@ -775,9 +782,36 @@ body {
 
 /* Responsive */
 @media (max-width: 740px) {
+  .site-header {
+    padding: 0.65rem 1rem;
+  }
+
+  .nav {
+    gap: 0.45rem 0.9rem;
+  }
+
+  .nav-link,
+  .sound-toggle {
+    font-size: 0.74rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 6.5rem 1.15rem 3.5rem;
+  }
+
+  .section {
+    padding: 3.25rem 1.15rem;
+  }
+
   .about-grid {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
     text-align: center;
+  }
+
+  .about-photo-wrap {
+    width: 185px;
   }
 
   .about-meta-pills {
@@ -787,5 +821,57 @@ body {
   .hero-stats {
     grid-template-columns: 1fr;
     gap: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    gap: 0.35rem 0.65rem;
+  }
+
+  .nav-icon {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8.5vw, 2.75rem);
+  }
+
+  .hero-tagline {
+    font-size: 0.96rem;
+  }
+
+  .hero-badge {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .project-filters {
+    gap: 0.4rem;
+  }
+
+  .filter-btn {
+    font-size: 0.74rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-link {
+    justify-content: center;
+    width: 100%;
+    font-size: 0.9rem;
   }
 }
