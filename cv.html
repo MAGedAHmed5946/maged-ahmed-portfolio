@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -6,7 +6,7 @@
   <title>CV - Maged Ahmed Abdelrahman | Game Programmer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cv.css">
 </head>
@@ -31,8 +31,8 @@
 
       <header class="cv-header">
         <h1 class="cv-name">Maged Ahmed Abdelrahman</h1>
-        <p class="cv-title">Game Programmer | Unreal Engine 5 Developer</p>
-       <a href="cv/Maged%20Ahmed%20CV%20.pdf" class="btn btn-download" download="Maged Ahmed CV.pdf">Download PDF</a>
+        <p class="cv-title">Game Programmer | Unreal Engine 5 (C++ &amp; Blueprints)</p>
+        <a href="cv/Maged%20Ahmed%20CV%20.pdf" class="btn btn-download" download="Maged Ahmed CV.pdf">Download PDF</a>
       </header>
 
       <section class="cv-section">
@@ -47,81 +47,92 @@
 
       <section class="cv-section">
         <h2 class="cv-section-title">Professional Summary</h2>
-        <p>Game Programmer specializing in Unreal Engine 5 with strong focus on gameplay systems, AI behavior, and interactive mechanics. Experienced in building complete gameplay features from concept to implementation. Strong problem-solving mindset with the ability to work under time constraints and collaborate effectively within a team.</p>
+        <p>Game Programmer specializing in Unreal Engine 5 with a focus on gameplay systems, interactive mechanics and live-audience integration. Over the past months I have shipped six complete Unreal Engine 5 games in C++, from core gameplay and UI to packaging, testing and live-stream integration. I turn requirements into working systems, communicate well with clients and teams, and deliver under tight deadlines.</p>
       </section>
 
       <section class="cv-section">
         <h2 class="cv-section-title">Technical Skills</h2>
         <ul class="cv-list">
-          <li>Unreal Engine 5 (C++ &amp; Blueprints)</li>
-          <li>Unity Development Basics & C# Programming</li>
-          <li>Collab with Artists and Sound Designers</li>
-          <li>Gameplay Systems Programming</li>
-          <li>AI Behavior Implementation</li>
-          <li>Animation Systems (Anim Montages, State Machines, Animation Blueprints)</li>
-          <li>Pawn Sensing &amp; AI Perception</li>
-          <li>C++ &amp; Blueprint Communication</li>
-          <li>Object Oriented Programming</li>
-          <li>Game Logic &amp; Systems Design</li>
-          <li>Puzzle Mechanics &amp; Interactive Systems Development</li>
-          <li>Visual Studio 2022</li>
-          <li>Git</li>
-          <li>Desktop Development - Willing to know more about XR and mobile development</li>
+          <li><strong>Engine &amp; Tools:</strong> Unreal Engine 5 (C++ and Blueprints), Visual Studio 2022, Git, Unreal Automation tests, Windows packaging (BuildCookRun). Basic knowledge of Unity &amp; C#.</li>
+          <li><strong>Gameplay &amp; Systems:</strong> Gameplay systems, game logic and systems design, puzzle mechanics, vehicle and movement systems, scoring and progression, save systems.</li>
+          <li><strong>Live &amp; Network Integration:</strong> TikTok LIVE event integration, WebSocket and HTTP/REST (JSON), authentication flows, event queues.</li>
+          <li><strong>UI &amp; Visuals:</strong> Slate and UMG, HUD design, Niagara effects, procedural meshes, performance optimization (instancing, pooling).</li>
+          <li><strong>AI &amp; Animation:</strong> AI behavior, Pawn Sensing and AI Perception, Anim Montages, state machines, Animation Blueprints.</li>
+          <li><strong>Programming:</strong> C++, Blueprints, C++ and Blueprint communication, Object-Oriented Programming, Python (tools and testing).</li>
+          <li><strong>Collaboration:</strong> Working with artists and sound designers; client communication.</li>
         </ul>
       </section>
 
       <section class="cv-section">
         <h2 class="cv-section-title">Work Experience</h2>
         <div class="cv-job">
-          <h3 class="cv-job-title">Game Developer - Runprof LLC <span class="cv-job-duration">(3 Months)</span></h3>
+          <h3 class="cv-job-title">Game Developer &mdash; Zovarix Software Design &amp; Development <span class="cv-job-duration">(4 months &ndash; Present)</span></h3>
           <ul class="cv-list">
-            <li>Developed a palletizer system in Unreal Engine using Blueprint-based architecture.</li>
-            <li>I was responsible for making a local database and save system using Unreal's GameSave system.</li>
-            <li>I dealt with the client and turned requirements into a real system.</li>
-            <li>I handled the math behind the system.</li>
-            <li>I connected the aspects of the system so the user could get the required output at the end.</li>
-            <li>I handled the output of the system (a JSON file containing all data the user entered, created, or interacted with in a specific format for a specific client use).</li>
-            <li>Collaborated on system logic and optimization for practical industrial simulation use.</li>
+            <li>Delivered six TikTok LIVE interactive games in Unreal Engine 5, where viewers&rsquo; gifts trigger in-game actions that help or hinder the streamer.</li>
+            <li>Worked on core gameplay systems in C++: movement, driving, scoring and audience-triggered actions.</li>
+            <li>Connected the games to TikTok LIVE through WebSocket and HTTP webhook integrations.</li>
+            <li>Built menus, HUD and settings screens in Slate/UMG.</li>
+            <li>Handled testing and Windows packaging, including Open and Sign-in builds.</li>
+          </ul>
+        </div>
+
+        <div class="cv-job">
+          <h3 class="cv-job-title">Game Developer &mdash; Runproff LLC, Alexandria, Egypt <span class="cv-job-duration">(3 months)</span></h3>
+          <ul class="cv-list">
+            <li>Developed a palletizer system in Unreal Engine using a Blueprint-based architecture.</li>
+            <li>Built a local database and save system using Unreal&rsquo;s SaveGame system.</li>
+            <li>Worked directly with the client to turn requirements into a working system, including the math behind it.</li>
+            <li>Generated the final output as a structured JSON file containing all data the user entered, created or interacted with.</li>
+            <li>Collaborated on system logic and optimization for industrial simulation use.</li>
           </ul>
         </div>
       </section>
 
       <section class="cv-section">
-        <h2 class="cv-section-title">Projects</h2>
+        <h2 class="cv-section-title">Selected Projects</h2>
         <div class="cv-job">
-          <h3 class="cv-job-title">Experience <span class="cv-job-duration">(Graduation Project)</span></h3>
-          <ul class="cv-list">
-            <li>Developed a full 3D tourism simulation from the ground up using Unreal Engine Blueprint architecture.</li>
-            <li>Implemented interactive gameplay mechanics including fast-travel routing and dynamic horse-riding systems.</li>
-            <li>Integrated ConvAI to power an intelligent, voice-interactive virtual tour guide within the simulation.</li>
-            <li>Structured bidirectional HTTP API communication to synchronize player data seamlessly with a mobile app.</li>
-          </ul>
+          <h3 class="cv-job-title"><a href="project-green-cut.html">Green Cut</a> <span class="cv-job-duration">(Unreal Engine 5, C++)</span></h3>
+          <p>First-person clearing game with two maps (sunflower field and snow garden), 12 audience-triggered events, cinematic shows with timed player modifiers, and a world built entirely at runtime, including a snow height-field with digging and hills.</p>
         </div>
 
         <div class="cv-job">
-          <h3 class="cv-job-title">Denshway Revenge <span class="cv-job-duration">(Game Jam Project)</span></h3>
-          <ul class="cv-list">
-            <li>Implemented core gameplay mechanics and AI behavior systems using Unreal Engine Blueprints.</li>
-            <li>Integrated animation systems including montages and state logic.</li>
-            <li>Collaborated closely with artists to deliver a playable prototype under strict time constraints.</li>
-          </ul>
+          <h3 class="cv-job-title"><a href="project-vault-scoop.html">Vault Scoop</a> <span class="cv-job-duration">(Unreal Engine 5, C++)</span></h3>
+          <p>First-person scooping game with three sites (bank vault, gold mine, villa garden). Live gifts are linked to actions through a WebSocket plugin and a queued action runner. Handles very large pile values using instancing, pooling and a hidden reserve.</p>
         </div>
 
         <div class="cv-job">
-          <h3 class="cv-job-title">Size Matters <span class="cv-job-duration">(Game Jam Project)</span></h3>
-          <ul class="cv-list">
-            <li>Developed a shrink-ray gameplay mechanic involving dynamic object scaling and interactive puzzle logic.</li>
-            <li>Implemented physics-aware interactions and system-driven puzzle flow.</li>
-            <li>Structured gameplay communication between actors using Blueprint-based architecture.</li>
-          </ul>
+          <h3 class="cv-job-title"><a href="project-road-rush-2.html">Road Rush 2</a> <span class="cv-job-duration">(Unreal Engine 5, C++)</span></h3>
+          <p>Driving survival game with three routes and four cars. Custom arcade vehicle controller, traffic, collision and clean-pass scoring, and 14 audience actions driven by data tables, plus a two-stage loading system and automation tests.</p>
         </div>
 
         <div class="cv-job">
-          <h3 class="cv-job-title">Dungeon Rider</h3>
-          <ul class="cv-list">
-            <li>Developed gameplay systems and interaction mechanics using Unreal Engine Blueprints.</li>
-            <li>Focused on structured game logic implementation and clean system communication.</li>
-          </ul>
+          <h3 class="cv-job-title"><a href="project-camel-race.html">Camel Race</a> <span class="cv-job-duration">(Unreal Engine 5, C++)</span></h3>
+          <p>Multiplayer-style race where each viewer gets a named camel. Includes a built-in HTTP webhook server with 6 routes, a race director for timing and rankings, 7 gift actions (boost, tow car, giant, flight and more), Niagara effects, and a Python control app for testing.</p>
+        </div>
+
+        <div class="cv-job">
+          <h3 class="cv-job-title"><a href="project-skytower.html">SkyTower</a> <span class="cv-job-duration">(Unreal Engine 5, C++ &amp; Blueprints)</span></h3>
+          <p>Vertical platformer with three themes and a generated tower route. Features jump-power-by-speed movement, floor and combo scoring, a bomb-health system, and a rescue ending. Built on a reusable runner framework.</p>
+        </div>
+
+        <div class="cv-job">
+          <h3 class="cv-job-title"><a href="project-flying-bird.html">Flying Bird</a> <span class="cv-job-duration">(Unreal Engine 5, C++ &amp; Blueprints)</span></h3>
+          <p>Side-view flying game with 14 help/hinder audience actions plus a random action, timed directional pushes with collision, freeze and camera-flip effects, bomb health and win-hold rules.</p>
+        </div>
+
+        <div class="cv-job">
+          <h3 class="cv-job-title">Palletizer System <span class="cv-job-duration">(Runproff LLC)</span></h3>
+          <p>Blueprint-based system for optimized box placement on pallets.</p>
+        </div>
+
+        <div class="cv-job">
+          <h3 class="cv-job-title">Game Jam Projects</h3>
+          <p><a href="project-denshway.html">Denshway Revenge</a> (historical-themed) and <a href="project-size-matters.html">Size Matters</a> (3D puzzle with a shrink-ray mechanic).</p>
+        </div>
+
+        <div class="cv-job">
+          <h3 class="cv-job-title"><a href="project-experience.html">Experience</a> <span class="cv-job-duration">(Graduation Project)</span></h3>
+          <p>Immersive 3D tourism experience bridging a desktop simulation and a mobile app.</p>
         </div>
       </section>
 

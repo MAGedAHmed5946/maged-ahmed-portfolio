@@ -13,12 +13,60 @@ inPageAnchors.forEach((anchor) => {
 const header = document.querySelector('.site-header');
 if (header) {
   const onScroll = () => {
-    header.style.background = window.scrollY > 80
-      ? 'rgba(10, 13, 17, 0.95)'
-      : 'linear-gradient(to bottom, rgba(11, 14, 18, 0.95), transparent)';
+    header.style.background = window.scrollY > 40
+      ? 'rgba(8, 10, 15, 0.92)'
+      : 'rgba(8, 10, 15, 0.78)';
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+}
+
+// Project category filters
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card[data-category]');
+if (filterBtns.length && projectCards.length) {
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+      filterBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      projectCards.forEach((card) => {
+        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+}
+
+// Screenshot lightbox on project pages
+const galleryImages = document.querySelectorAll('.project-gallery img');
+if (galleryImages.length) {
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">&times;</button><img alt="Expanded screenshot">';
+  document.body.appendChild(lightbox);
+
+  const lightboxImg = lightbox.querySelector('img');
+  const closeBtn = lightbox.querySelector('.lightbox-close');
+  const closeLightbox = () => lightbox.classList.remove('is-open');
+
+  galleryImages.forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('is-open');
+    });
+  });
+
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+  });
 }
 
 // Scroll-triggered animations
@@ -116,7 +164,7 @@ function updateSoundLabel() {
   if (!soundToggle) return;
   const label = soundToggle.querySelector('.sound-label');
   if (label) {
-    label.textContent = soundEnabled ? 'Sound On' : 'Sound Off';
+    label.textContent = soundEnabled ? 'SFX On' : 'SFX Off';
   }
   soundToggle.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
 }
@@ -138,7 +186,7 @@ if (soundToggle) {
     if (soundEnabled) playClickSound();
   });
 
-  const hoverTargets = document.querySelectorAll('.nav-link, .btn, .project-open, .contact-link, .project-modal-close');
+  const hoverTargets = document.querySelectorAll('.nav-link, .btn, .filter-btn, .project-card, .contact-link');
   hoverTargets.forEach((target) => {
     target.addEventListener('mouseenter', () => playHoverSound());
     target.addEventListener('click', () => playClickSound());

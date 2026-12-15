@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vault Scoop - Maged Ahmed Abdelrahman | Game Programmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cv.css">
+  <style>
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.75rem; font-size: 0.95rem; color: var(--muted, #b8b0a2); }
+    .project-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .project-gallery img { width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); object-fit: cover; aspect-ratio: 16/9; }
+    .project-main-image { width: 100%; border-radius: 8px; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); }
+    .project-trailer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#projects" class="nav-link">Projects</a>
+      <a href="cv.html" class="nav-link nav-link-cv">View CV</a>
+    </nav>
+  </header>
+
+  <main class="cv-main">
+    <div class="cv-container">
+      <a href="index.html#projects" class="cv-back">&larr; Back to portfolio</a>
+
+      <header class="cv-header" style="text-align: left;">
+        <h1 class="cv-name">Vault Scoop</h1>
+        <p class="cv-title">First-Person Scooping Game &amp; WebSocket TikTok LIVE Integration &middot; Unreal Engine 5 (C++)</p>
+        <div class="project-meta">
+          <span><strong>Role:</strong> Game Developer (Zovarix)</span>
+          <span><strong>Tech:</strong> UE 5.8, C++, Slate UI, WebSocket Plugin</span>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <img src="images/projects/vault-scoop/1.png" alt="Vault Scoop Gameplay" class="project-main-image">
+
+        <h2 class="cv-section-title">Project Overview</h2>
+        <p>Vault Scoop is a first-person scooping and hauling game built for TikTok LIVE participation. The streamer clears oversized piles across three distinct sites while viewers send gifts, likes, follows, and shares that add or remove material, swap tools, or trigger route changes in real time.</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Three Sites &amp; Gameplay Loop</h2>
+        <ul class="cv-list">
+          <li><strong>Bank Vault:</strong> Scoop strapped cash bundles from a breached vault pile and haul them to an open-backed getaway van.</li>
+          <li><strong>Gold Mine:</strong> Scoop gold nuggets into a crucible feeding a six-mold casting line that pours, conveys, and stacks gold bars (accelerating up to 2.5&times; under backlog).</li>
+          <li><strong>Villa Garden:</strong> Clear instanced rubbish pieces and climbable debris hills across palace grounds into a yellow skip, with world markers locating the final pieces.</li>
+          <li><strong>Tool Progression:</strong> Five tiers (Hand, Two Hands, Bucket, Wheelbarrow, Vacuum / Wet Vac) with independent free-selection and paid-upgrade ladders.</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Technical Architecture</h2>
+        <ul class="cv-list">
+          <li><strong>Golden LiveX WebSocket Plugin:</strong> Connects `UGoldenLiveXSubsystem` to the local TikTok LIVE client (`ws://127.0.0.1:50730`) with automatic reconnects, persistent gift-to-action mappings (`links.json`), offline gift catalog, and in-memory/disk image caching.</li>
+          <li><strong>Queued Action Runner (`ScoopGifts::FRunner`):</strong> Processes incoming viewer events in FIFO order on a 0.25 s interval, bounding repeats and updating live HUD viewer banners with sender names, gift icons, and cumulative deltas.</li>
+          <li><strong>64-Bit Scale, Instancing &amp; Pooling:</strong> Supports runtime pile values up to one quadrillion using spatial grids, dirty-sector rebuilds, pooled visible bundles/nuggets, instanced litter, procedural hill collision, and a hidden reserve.</li>
+          <li><strong>Verification &amp; Builds:</strong> Packaged into Open and Sign-in Windows Shipping builds with headless QA suites covering gift simulation, hill swelling, clearance, replay, and mock-backend auth.</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Screenshots</h2>
+        <div class="project-gallery">
+          <img src="images/projects/vault-scoop/2.png" alt="Vault Scoop Screenshot 2" loading="lazy">
+          <img src="images/projects/vault-scoop/3.png" alt="Vault Scoop Screenshot 3" loading="lazy">
+          <img src="images/projects/vault-scoop/4.png" alt="Vault Scoop Screenshot 4" loading="lazy">
+          <img src="images/projects/vault-scoop/5.png" alt="Vault Scoop Screenshot 5" loading="lazy">
+          <img src="images/projects/vault-scoop/6.png" alt="Vault Scoop Screenshot 6" loading="lazy">
+          <img src="images/projects/vault-scoop/7.png" alt="Vault Scoop Screenshot 7" loading="lazy">
+          <img src="images/projects/vault-scoop/8.png" alt="Vault Scoop Screenshot 8" loading="lazy">
+        </div>
+      </section>
+
+      <div class="project-trailer-row">
+        <span style="color: var(--muted, #b8b0a2); font-size: 0.95rem;">Gameplay Trailer</span>
+        <a href="https://youtu.be/Ombzoy0_3X8?si=si1tTqBfskvOaOzK" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Trailer on YouTube</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Maged Ahmed Abdelrahman | Game Programmer</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

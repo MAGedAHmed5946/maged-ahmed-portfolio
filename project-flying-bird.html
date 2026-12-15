@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flying Bird - Maged Ahmed Abdelrahman | Game Programmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cv.css">
+  <style>
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.75rem; font-size: 0.95rem; color: var(--muted, #b8b0a2); }
+    .project-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .project-gallery img { width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); object-fit: cover; aspect-ratio: 16/9; }
+    .project-main-image { width: 100%; border-radius: 8px; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); }
+    .project-trailer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#projects" class="nav-link">Projects</a>
+      <a href="cv.html" class="nav-link nav-link-cv">View CV</a>
+    </nav>
+  </header>
+
+  <main class="cv-main">
+    <div class="cv-container">
+      <a href="index.html#projects" class="cv-back">&larr; Back to portfolio</a>
+
+      <header class="cv-header" style="text-align: left;">
+        <h1 class="cv-name">Flying Bird</h1>
+        <p class="cv-title">Side-View Interactive Flying Survival &middot; Unreal Engine 5 (C++ &amp; Blueprints)</p>
+        <div class="project-meta">
+          <span><strong>Role:</strong> Game Developer (Zovarix)</span>
+          <span><strong>Tech:</strong> UE 5.8, C++ &amp; Blueprints, RunnerFramework, UMG</span>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <img src="images/projects/flying-bird/1.png" alt="Flying Bird Gameplay" class="project-main-image">
+
+        <h2 class="cv-section-title">Project Overview</h2>
+        <p>Flying Bird is a side-view flying survival game built on the `RunnerFramework` architecture for TikTok LIVE streams. The player controls a bird navigating through deterministic 20 m obstacle chunks toward a selectable route goal, while the live audience triggers 14 Help/Hinder actions (plus a Random Action) that push, freeze, or flip the camera.</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Gameplay &amp; Audience Systems</h2>
+        <ul class="cv-list">
+          <li><strong>14 Help/Hinder Actions + Random Action:</strong> 6 forward Help pushes (+15 m to +3,000 m with spawned creatures and video overlays) and 8 Hinder actions (-15 m to -3,000 m pushes, 15 s Freeze, and 10 s 180&deg; Camera Roll), plus an `IA_RandomAction` dispatcher.</li>
+          <li><strong>Win-Hold &amp; Bomb-Health Rules:</strong> Reaching the goal starts a continuous 10-second `WinHoldElapsed` timer (reset if pushed back behind the finish), while blocked backward pushes against the `BOMB`-tagged boundary drain `BombHealth` proportionally in meters.</li>
+          <li><strong>Height-Locked Camera &amp; Parallax Scenery:</strong> `ABird::CalcCamera` locks vertical camera height to prevent flap bobbing while `AFlappyBackground` drives multi-layered parallax clouds, city, and bushes.</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Technical Architecture</h2>
+        <ul class="cv-list">
+          <li><strong>Segmented Push Math &amp; Collision:</strong> `UDirectionalPushComponent` integrates concurrent opposing/stacking pushes, segments updates at action expiry boundaries, and sweeps against obstacle geometry (`bDisableCollisionDuringPush = false`).</li>
+          <li><strong>Themed UMG &amp; Key-Mapping UI:</strong> `URunnerMenuPage` and `URunnerKeyMappingWidget` provide themed menus, distance selection, display settings with 15 s Keep/Revert, and conflict-swapping Enhanced Input rebinding.</li>
+          <li><strong>Automation Coverage:</strong> Validated by extensive Unreal Automation suites (`FlyingBird.Bird.*`, `FlyingBird.Actions.RuntimeMigration`, `FlyingBird.UI.*`, and `RunnerFramework.*`).</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Screenshots</h2>
+        <div class="project-gallery">
+          <img src="images/projects/flying-bird/2.png" alt="Flying Bird Screenshot 2" loading="lazy">
+          <img src="images/projects/flying-bird/3.png" alt="Flying Bird Screenshot 3" loading="lazy">
+          <img src="images/projects/flying-bird/4.png" alt="Flying Bird Screenshot 4" loading="lazy">
+          <img src="images/projects/flying-bird/5.png" alt="Flying Bird Screenshot 5" loading="lazy">
+          <img src="images/projects/flying-bird/6.png" alt="Flying Bird Screenshot 6" loading="lazy">
+          <img src="images/projects/flying-bird/7.png" alt="Flying Bird Screenshot 7" loading="lazy">
+        </div>
+      </section>
+
+      <div class="project-trailer-row">
+        <span style="color: var(--muted, #b8b0a2); font-size: 0.95rem;">Gameplay Trailer</span>
+        <a href="https://youtu.be/CHd68elOdIk?si=aUOnvASv-80A1z3K" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Trailer on YouTube</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Maged Ahmed Abdelrahman | Game Programmer</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road Rush 2 - Maged Ahmed Abdelrahman | Game Programmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cv.css">
+  <style>
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.75rem; font-size: 0.95rem; color: var(--muted, #b8b0a2); }
+    .project-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .project-gallery img { width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); object-fit: cover; aspect-ratio: 16/9; }
+    .project-main-image { width: 100%; border-radius: 8px; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); }
+    .project-trailer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#projects" class="nav-link">Projects</a>
+      <a href="cv.html" class="nav-link nav-link-cv">View CV</a>
+    </nav>
+  </header>
+
+  <main class="cv-main">
+    <div class="cv-container">
+      <a href="index.html#projects" class="cv-back">&larr; Back to portfolio</a>
+
+      <header class="cv-header" style="text-align: left;">
+        <h1 class="cv-name">Road Rush 2</h1>
+        <p class="cv-title">Arcade Driving Survival &amp; Interactive LIVE Showdowns &middot; Unreal Engine 5 (C++)</p>
+        <div class="project-meta">
+          <span><strong>Role:</strong> Game Developer (Zovarix)</span>
+          <span><strong>Tech:</strong> UE 5.8, C++, UMG/Slate, DX12 Lumen</span>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <img src="images/projects/road-rush-2/1.png" alt="Road Rush 2 Gameplay" class="project-main-image">
+
+        <h2 class="cv-section-title">Project Overview</h2>
+        <p>Road Rush 2 is a high-speed driving survival game built for TikTok LIVE. The streamer navigates highway traffic across three biomes (Desert, Jungle, Snow) in one of four garage vehicles, aiming to reach the finish line and hold it for 10 seconds while audience-triggered actions push the car forward, drag it back toward the bomb reserve, freeze it, or flip the camera 180&deg;.</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Driving, Traffic &amp; Audience Systems</h2>
+        <ul class="cv-list">
+          <li><strong>Custom Arcade Vehicle Controller (`ARoadRushRunCar`):</strong> Swept-chassis movement with per-car tuning (Porsche 911, Goblin V12, Mazda RX7, Cyberpunk), nitro boost (+50 km/h), speed-dependent steering limits, and chase-camera smoothing.</li>
+          <li><strong>Traffic &amp; Clean-Pass Scoring:</strong> Three-lane procedural traffic across Easy, Medium, and Hard densities. Swept oriented geometry detects close overtakes (&le;1.2 m, bonus &le;0.35 m) to build up to a 5&times; combo multiplier, while collisions apply relative deflection or wreck traffic during active pushes.</li>
+          <li><strong>14 Data-Table Audience Actions:</strong> 6 paired forward/backward pushes (from 100 m Helping Hand / Crushing Foot up to 30,000 m Prime Helix / Attack Laser) plus timed EMP Freeze and 180&deg; Screen Flip, driven by `DT_Effects` with optional entrance movies and staged character/mechanical presentations.</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Technical Architecture</h2>
+        <ul class="cv-list">
+          <li><strong>Multi-Module C++ Structure:</strong> Split across `RoadRush` (settings, roster, vehicle tuning), `RoadRushPlay` (run lifecycle, traffic, scoring, effects, UI), and `RoadRushEditor` (widget baking and asset tools).</li>
+          <li><strong>Two-Stage Loading System:</strong> Combines a Slate `MoviePlayer` screen during blocking travel with an in-world UMG prewarm overlay that stages traffic and creature assets until shaders and pipelines are ready.</li>
+          <li><strong>Automation &amp; Releases:</strong> 14 registered Unreal Automation tests covering driving, collision, hand/foot strikes, catalog, and auth; packaged into both Open and SkyToer Sign-in Windows Shipping builds.</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Screenshots</h2>
+        <div class="project-gallery">
+          <img src="images/projects/road-rush-2/2.png" alt="Road Rush 2 Screenshot 2" loading="lazy">
+          <img src="images/projects/road-rush-2/3.png" alt="Road Rush 2 Screenshot 3" loading="lazy">
+          <img src="images/projects/road-rush-2/4.png" alt="Road Rush 2 Screenshot 4" loading="lazy">
+          <img src="images/projects/road-rush-2/5.png" alt="Road Rush 2 Screenshot 5" loading="lazy">
+          <img src="images/projects/road-rush-2/6.png" alt="Road Rush 2 Screenshot 6" loading="lazy">
+          <img src="images/projects/road-rush-2/7.png" alt="Road Rush 2 Screenshot 7" loading="lazy">
+          <img src="images/projects/road-rush-2/8.png" alt="Road Rush 2 Screenshot 8" loading="lazy">
+        </div>
+      </section>
+
+      <div class="project-trailer-row">
+        <span style="color: var(--muted, #b8b0a2); font-size: 0.95rem;">Gameplay Trailer</span>
+        <a href="https://youtu.be/Oit8D-_EPuI?si=qlJnwVF5wIc3Fng_" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Trailer on YouTube</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Maged Ahmed Abdelrahman | Game Programmer</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

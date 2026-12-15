@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyTower - Maged Ahmed Abdelrahman | Game Programmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cv.css">
+  <style>
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.75rem; font-size: 0.95rem; color: var(--muted, #b8b0a2); }
+    .project-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .project-gallery img { width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); object-fit: cover; aspect-ratio: 16/9; }
+    .project-main-image { width: 100%; border-radius: 8px; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); }
+    .project-trailer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#projects" class="nav-link">Projects</a>
+      <a href="cv.html" class="nav-link nav-link-cv">View CV</a>
+    </nav>
+  </header>
+
+  <main class="cv-main">
+    <div class="cv-container">
+      <a href="index.html#projects" class="cv-back">&larr; Back to portfolio</a>
+
+      <header class="cv-header" style="text-align: left;">
+        <h1 class="cv-name">SkyTower</h1>
+        <p class="cv-title">Vertical Platformer &amp; Reusable Runner Framework &middot; Unreal Engine 5 (C++ &amp; Blueprints)</p>
+        <div class="project-meta">
+          <span><strong>Role:</strong> Game Developer (Zovarix)</span>
+          <span><strong>Tech:</strong> UE 5.8, C++ &amp; Blueprints, Enhanced Input, UMG/Slate</span>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <img src="images/projects/skytower/1.png" alt="SkyTower Gameplay" class="project-main-image">
+
+        <h2 class="cv-section-title">Project Overview</h2>
+        <p>SkyTower is a vertical platformer designed for TikTok LIVE streams. Across three selectable tower themes&mdash;Stone Tower, Cyberpunk, and Lantern Court&mdash;the hero builds horizontal momentum to scale a procedurally generated tower route and reach the rescue sequence at the summit while viewers trigger directional pushes and disruptions.</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Gameplay &amp; Scoring Mechanics</h2>
+        <ul class="cv-list">
+          <li><strong>Momentum-Driven Jumping:</strong> Jump power scales directly with lateral takeoff speed (1,400&ndash;2,800 cm/s) with 0.15 s jump buffering and high-gravity responsive air control.</li>
+          <li><strong>Floor &amp; Combo Scoring (`SkyTowerScoreComponent`):</strong> Tracks newly reached 1 m floors and rewards multi-floor jumps within a 3-second window with squared cumulative combo bonuses.</li>
+          <li><strong>Bomb-Health &amp; Rescue Finale:</strong> Downward audience pushes blocked at the starting ground drain bomb health (`SkyTowerBombComponent`), while reaching the configurable target height triggers a theme-specific partner rescue sequence (`SkyTowerRescueSequence`).</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Technical Architecture</h2>
+        <ul class="cv-list">
+          <li><strong>Reusable `RunnerFramework` Module:</strong> Architected as a decoupled C++ module (`RunnerWorldChunkManager`, `DirectionalPushComponent`, `RunnerRunComponent`, menus, and key-mapping widgets) shared across multiple runner projects.</li>
+          <li><strong>Windowed Chunk Streaming:</strong> Dynamically spawns and retires 20 m tower chunks in a bounded window ahead of and behind the player rather than loading the entire route at once.</li>
+          <li><strong>6-Direction Timed Push API:</strong> `DirectionalPushComponent` combines concurrent push velocities with independent expiration timers, swept collision handling, and continuous pitch/volume-ramped push audio.</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Screenshots</h2>
+        <div class="project-gallery">
+          <img src="images/projects/skytower/2.png" alt="SkyTower Screenshot 2" loading="lazy">
+          <img src="images/projects/skytower/3.png" alt="SkyTower Screenshot 3" loading="lazy">
+          <img src="images/projects/skytower/4.png" alt="SkyTower Screenshot 4" loading="lazy">
+          <img src="images/projects/skytower/5.png" alt="SkyTower Screenshot 5" loading="lazy">
+          <img src="images/projects/skytower/6.png" alt="SkyTower Screenshot 6" loading="lazy">
+          <img src="images/projects/skytower/7.png" alt="SkyTower Screenshot 7" loading="lazy">
+          <img src="images/projects/skytower/8.png" alt="SkyTower Screenshot 8" loading="lazy">
+        </div>
+      </section>
+
+      <div class="project-trailer-row">
+        <span style="color: var(--muted, #b8b0a2); font-size: 0.95rem;">Gameplay Trailer</span>
+        <a href="https://youtu.be/OSBNjpH2GXM?si=TCd0sjofUk1DL2Ec" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Trailer on YouTube</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Maged Ahmed Abdelrahman | Game Programmer</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

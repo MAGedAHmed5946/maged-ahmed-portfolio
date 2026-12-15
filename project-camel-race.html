@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camel Race - Maged Ahmed Abdelrahman | Game Programmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cv.css">
+  <style>
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.75rem; font-size: 0.95rem; color: var(--muted, #b8b0a2); }
+    .project-main-image { width: 100%; border-radius: 8px; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); }
+    .project-trailer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#projects" class="nav-link">Projects</a>
+      <a href="cv.html" class="nav-link nav-link-cv">View CV</a>
+    </nav>
+  </header>
+
+  <main class="cv-main">
+    <div class="cv-container">
+      <a href="index.html#projects" class="cv-back">&larr; Back to portfolio</a>
+
+      <header class="cv-header" style="text-align: left;">
+        <h1 class="cv-name">Camel Race</h1>
+        <p class="cv-title">Live-Audience Desert Oval Racing &amp; Built-In HTTP Webhook Server &middot; Unreal Engine 5 (C++)</p>
+        <div class="project-meta">
+          <span><strong>Role:</strong> Game Developer (Zovarix)</span>
+          <span><strong>Tech:</strong> UE 5.8, C++, HTTPServer, Niagara, Slate/UMG, Python</span>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <img src="images/projects/camel-race/1.jpg" alt="Camel Race" class="project-main-image">
+
+        <h2 class="cv-section-title">Project Overview</h2>
+        <p>Camel Race is a multiplayer-style broadcast racing game for TikTok LIVE. Every viewer&rsquo;s first valid gift in an open round spawns a named, numbered camel on the desert oval, while subsequent gifts trigger speed boosts, weather hazards, patrol-car tows, giant growth, or aerial flight. The host can ride Player 000, switch to Free Camera, or follow automated broadcast gift shots.</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Race Flow &amp; 7 Gift Actions</h2>
+        <ul class="cv-list">
+          <li><strong>Structured Round Lifecycle:</strong> Four-phase loop (<em>Entries Open</em> &rarr; <em>Countdown</em> &rarr; <em>Racing</em> &rarr; <em>Results</em> podium) supporting 1&ndash;10 configurable laps, racer lookup by `#number` or viewer name, and automatic round resets.</li>
+          <li><strong>7 Audience Gift Actions:</strong> <em>Speed Boost</em> (1.35&times;), <em>Max Speed</em> (2.25&times;), <em>Stop Leader</em> (halts 1st place), <em>Sandstorm</em> (0.75&times; global slowdown except owner), <em>Bugatti Tow</em> (dispatches one of 12 circulating patrol cars through 8 track gates to hook and pull the camel at 1.55&times;), <em>Giant</em> (2&times; scale + 1.2&times; speed), and <em>Silver Wings</em> (one-lap flight curve with dedicated dual-flight framing).</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Technical Architecture</h2>
+        <ul class="cv-list">
+          <li><strong>Built-In HTTP Webhook Server (`CamelWebhook`):</strong> Embedded Unreal `HTTPServer` listening on `127.0.0.1:8765` with Bearer token auth and 6 JSON routes (`/v1/status`, `/v1/gifts`, `/v1/round/start`, `/v1/round/reset`, `/v1/round/laps`, `/v1/stream/top-gifter`), including in-memory `EventId` deduplication across round resets.</li>
+          <li><strong>Race Director (`ARaceDirector`):</strong> Owns spline-projected distance tracking, tie-breaking by crossing time and lane, action queues, and live standings projected to both a Canvas race tracker and in-world Slate stadium leaderboards.</li>
+          <li><strong>Procedural Arena &amp; Niagara VFX:</strong> Runtime-built oval spline, track surfaces, stadium, crowd instances, hoof dust/imprints, Niagara sandstorm, and giant reveal effects.</li>
+          <li><strong>Python Control App &amp; QA:</strong> Built a standalone Python/Tkinter operator app (`CamelRaceControl.pyw`) to simulate viewer registration, batch-spawn test racers, trigger gifts, and verify webhook deduplication, alongside 500-viewer smoke tests.</li>
+        </ul>
+      </section>
+
+      <div class="project-trailer-row">
+        <span style="color: var(--muted, #b8b0a2); font-size: 0.95rem;">Gameplay Trailer</span>
+        <a href="https://youtu.be/6lDEno3KX3k?si=9vCZ0tCQtH0Hn0AK" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Trailer on YouTube</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Maged Ahmed Abdelrahman | Game Programmer</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

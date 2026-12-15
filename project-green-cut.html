@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Cut - Maged Ahmed Abdelrahman | Game Programmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cv.css">
+  <style>
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.75rem; font-size: 0.95rem; color: var(--muted, #b8b0a2); }
+    .project-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .project-gallery img { width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); object-fit: cover; aspect-ratio: 16/9; }
+    .project-main-image { width: 100%; border-radius: 8px; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); }
+    .project-trailer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#projects" class="nav-link">Projects</a>
+      <a href="cv.html" class="nav-link nav-link-cv">View CV</a>
+    </nav>
+  </header>
+
+  <main class="cv-main">
+    <div class="cv-container">
+      <a href="index.html#projects" class="cv-back">&larr; Back to portfolio</a>
+
+      <header class="cv-header" style="text-align: left;">
+        <h1 class="cv-name">Green Cut</h1>
+        <p class="cv-title">First-Person TikTok LIVE Clearing Game &middot; Unreal Engine 5 (C++ &amp; Slate)</p>
+        <div class="project-meta">
+          <span><strong>Role:</strong> Game Developer (Zovarix)</span>
+          <span><strong>Tech:</strong> UE 5.8, Pure C++, Slate UI, DX12 SM6</span>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <img src="images/projects/green-cut/1.png" alt="Green Cut Gameplay" class="project-main-image">
+
+        <h2 class="cv-section-title">Project Overview</h2>
+        <p>Green Cut is a first-person clearing game built in pure C++ for TikTok LIVE streams. The streamer clears a walled Sunflower Field (feeding harvested heads into a thresher) or digs out a Winter Palace garden (feeding snow into a snowman machine), while live viewers trigger events that either push the run back or help clear the map.</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Gameplay &amp; Audience Systems</h2>
+        <ul class="cv-list">
+          <li><strong>Two Distinct Jobs:</strong> <em>Sunflower Field</em> (5 tool tiers from Sickle to Ride-on Mower, walled 60 m&ndash;80 m expandable field) and <em>Winter Palace</em> (4 snow tools culminating in a third-person Plough Tractor, with deep snow slowing movement by up to 42%).</li>
+          <li><strong>12 Audience-Triggered Events:</strong> 6 Add events and 6 Remove events scaling from 1M to 30B (Seeder Drone, Seed Rain, Crop Duster Biplane, Seed Meteors, Mega Bloom, Sunflower Tsunami vs. Bomber Drone, Locust Swarm, Tornado, Lightning Storm, UFO Tractor Beam, Carpet-Bombing Jet).</li>
+          <li><strong>Cinematic Shows &amp; Timed Modifiers:</strong> On the Sunflower Field, each viewer event plays a warning banner, letterboxed cinematic camera show with slow-motion impact, and applies a timed player modifier.</li>
+          <li><strong>Fair LIVE Win Rules:</strong> Clearing to 0 triggers a 10-second win countdown; any viewer add during the countdown cancels it and restarts gameplay until the site is clear again.</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Technical Architecture</h2>
+        <ul class="cv-list">
+          <li><strong>100% Runtime-Built Worlds in C++:</strong> Empty base levels populated procedurally at runtime&mdash;including a 160 &times; 160 Nanite sunflower grid (up to 25,600 plants) and a 20 cm snow height-field across 56 procedural mesh chunks supporting live digging and climbable snow hills.</li>
+          <li><strong>Hidden Reserve System:</strong> Handles massive audience additions (up to billions) by expanding visible geometry up to map thresholds and storing overflow in a hidden reserve that depletes before visible geometry shrinks.</li>
+          <li><strong>Shared Slate UI &amp; Dual Packaging:</strong> Complete menu, Run Setup, tool shop, HUD, settings, and results receipt built in Slate (`GreenUI`), packaged via `BuildCookRun` into both <em>Open</em> and <em>Sign-in</em> (`GET /api/session`, `POST /api/login`, `POST /api/play`) Windows Shipping builds, verified with headless automation suites.</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Screenshots</h2>
+        <div class="project-gallery">
+          <img src="images/projects/green-cut/2.png" alt="Green Cut Screenshot 2" loading="lazy">
+          <img src="images/projects/green-cut/3.png" alt="Green Cut Screenshot 3" loading="lazy">
+          <img src="images/projects/green-cut/4.png" alt="Green Cut Screenshot 4" loading="lazy">
+          <img src="images/projects/green-cut/5.png" alt="Green Cut Screenshot 5" loading="lazy">
+          <img src="images/projects/green-cut/6.png" alt="Green Cut Screenshot 6" loading="lazy">
+          <img src="images/projects/green-cut/7.png" alt="Green Cut Screenshot 7" loading="lazy">
+          <img src="images/projects/green-cut/8.png" alt="Green Cut Screenshot 8" loading="lazy">
+        </div>
+      </section>
+
+      <div class="project-trailer-row">
+        <span style="color: var(--muted, #b8b0a2); font-size: 0.95rem;">Gameplay Trailer</span>
+        <a href="https://youtu.be/c0WY-l-iPOM?si=4YqaOZ3WfKA_A1td" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Trailer on YouTube</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Maged Ahmed Abdelrahman | Game Programmer</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
