@@ -1,365 +1,758 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maged Ahmed Abdelrahman | Unreal Engine 5 Game Programmer</title>
-  <meta name="description" content="Game Programmer specializing in Unreal Engine 5 (C++ & Blueprints), gameplay systems, UI, and live-audience integration.">
+  <meta name="description" content="Game Programmer specializing in Unreal Engine 5 (C++ & Blueprints), gameplay systems, Slate/UMG UI, live-audience integration, and AI-assisted workflows.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/chinese-rocks" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/redemption" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav">
-      <a href="#hero" class="nav-link"><span class="nav-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Home</a>
-      <a href="#about" class="nav-link"><span class="nav-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg></span>About</a>
-      <a href="#projects" class="nav-link"><span class="nav-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01"/></svg></span>Projects</a>
-      <a href="#skills" class="nav-link"><span class="nav-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Skills</a>
-      <a href="#contact" class="nav-link"><span class="nav-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>Contact</a>
-      <a href="cv.html" class="nav-link nav-link-cv"><span class="nav-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>CV</a>
-      <button class="sound-toggle" type="button" id="sound-toggle" aria-pressed="false" title="Toggle UI sounds">
-        <span class="nav-icon" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-        </span>
-        <span class="sound-label">SFX Off</span>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+
+  <!-- Shared Inline Vector Icon Library (RDR2-styled flat geometric/western SVGs) -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <!-- Six-chamber revolver cylinder -->
+      <symbol id="icon-revolver" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/>
+        <circle cx="32" cy="32" r="4.5" fill="currentColor"/>
+        <circle cx="32" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="45.8" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="45.8" cy="40" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="32" cy="48" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="18.2" cy="40" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="18.2" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      </symbol>
+
+      <!-- Single-action frontier revolver profile -->
+      <symbol id="icon-revolver-side" viewBox="0 0 32 20">
+        <path fill="currentColor" d="M29.5 4.2H15.2l-1.1-1.6c-.4-.6-1.2-.6-1.5 0l-.4.7H9.1c-.9 0-1.6.7-1.6 1.6v1.2L5.2 4.8c-.7-.3-1.4.2-1.4.9v1.5l1.3.7-2.7 8.4c-.3.9.4 1.8 1.3 1.8h2.5c.6 0 1.2-.4 1.4-1l1.8-5.7c.7.9 1.8 1.4 3 1.4h1.1c1.8 0 3.3-1.3 3.6-3h2.1l.4-1.4H30c.4 0 .7-.3.7-.7V4.9c0-.4-.3-.7-.7-.7zM14.3 9.7c-.2.9-1 1.6-1.9 1.6-1.1 0-2-.9-2-2V8.2h4.1v1.5z"/>
+      </symbol>
+
+      <!-- Dead Eye / Precision crosshair -->
+      <symbol id="icon-crosshair" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="2" x2="12" y2="6.5" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="17.5" x2="12" y2="22" stroke="currentColor" stroke-width="2"/>
+        <line x1="2" y1="12" x2="6.5" y2="12" stroke="currentColor" stroke-width="2"/>
+        <line x1="17.5" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </symbol>
+
+      <!-- Sheriff star badge -->
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <polygon points="12 2.2 14.9 8.4 21.6 9.3 16.7 14 17.9 20.8 12 17.5 6.1 20.8 7.3 14 2.4 9.3 9.1 8.4 12 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+      </symbol>
+
+      <!-- Compass rose -->
+      <symbol id="icon-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <polygon points="16.5 7.5 14 14 7.5 16.5 10 10 16.5 7.5" fill="currentColor"/>
+      </symbol>
+
+      <!-- Document / CV -->
+      <symbol id="icon-doc" viewBox="0 0 24 24">
+        <path d="M14 2H6v20h12V6l-4-4z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polyline points="14 2 14 6 18 6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="1.8"/>
+        <line x1="8" y1="16" x2="14" y2="16" stroke="currentColor" stroke-width="1.8"/>
+      </symbol>
+
+      <!-- Envelope -->
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="2.5" y="4.5" width="19" height="15" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polyline points="2.5 5 12 13 21.5 5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+
+      <!-- Phone -->
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path d="M21 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+
+      <!-- LinkedIn -->
+      <symbol id="icon-linkedin" viewBox="0 0 24 24">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="4" cy="4" r="2" fill="currentColor"/>
+      </symbol>
+
+      <!-- Chevron / menu pointer -->
+      <symbol id="icon-pointer" viewBox="0 0 16 16">
+        <polygon points="3 2 13 8 3 14 5.8 8" fill="currentColor"/>
+      </symbol>
+
+      <!-- Hamburger -->
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2.2"/>
+        <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2.2"/>
+        <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2.2"/>
+      </symbol>
+
+      <!-- Up arrow -->
+      <symbol id="icon-up" viewBox="0 0 24 24">
+        <polyline points="6 15 12 9 18 15" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Persistent Top Pause-Menu Strip -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark">
+        <svg class="brand-revolver" id="brand-cylinder" aria-hidden="true"><use href="#icon-revolver"/></svg>
+        <span>Maged Ahmed</span>
+      </a>
+
+      <nav class="nav" id="desktop-nav" aria-label="Primary navigation">
+        <span class="nav-brush-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <a href="#hero" class="nav-link is-active">Home</a>
+        <a href="#about" class="nav-link">Biography</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#wip" class="nav-link">WIP</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <a href="cv.html" class="header-cta">
+        <svg width="14" height="14" aria-hidden="true"><use href="#icon-doc"/></svg>
+        <span>CV</span>
+      </a>
+
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg aria-hidden="true"><use href="#icon-menu"/></svg>
       </button>
-    </nav>
+    </div>
   </header>
 
-  <main>
+  <!-- Mobile Full-Screen RDR2 Pause Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Site menu">
+    <button class="mobile-drawer-close" type="button" id="drawer-close" aria-label="Close menu">&times;</button>
+    <ul class="mobile-drawer-list">
+      <li><a href="#hero"><span>Home</span><svg width="18" height="18" aria-hidden="true"><use href="#icon-pointer"/></svg></a></li>
+      <li><a href="#about"><span>Biography</span><svg width="18" height="18" aria-hidden="true"><use href="#icon-pointer"/></svg></a></li>
+      <li><a href="#projects"><span>Projects</span><svg width="18" height="18" aria-hidden="true"><use href="#icon-pointer"/></svg></a></li>
+      <li><a href="#wip"><span>Work In Progress</span><svg width="18" height="18" aria-hidden="true"><use href="#icon-pointer"/></svg></a></li>
+      <li><a href="#skills"><span>Skills &amp; Record</span><svg width="18" height="18" aria-hidden="true"><use href="#icon-pointer"/></svg></a></li>
+      <li><a href="#contact"><span>Contact</span><svg width="18" height="18" aria-hidden="true"><use href="#icon-pointer"/></svg></a></li>
+      <li><a href="cv.html" style="color: var(--ochre);"><span>View CV</span><svg width="18" height="18" aria-hidden="true"><use href="#icon-doc"/></svg></a></li>
+    </ul>
+  </div>
+
+  <main id="main-content">
+    <!-- ================================================================
+         HERO: Asymmetric RDR2 Pause Menu + Title Screen Stage
+         ================================================================ -->
     <section id="hero" class="hero">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="hero-badge-dot" aria-hidden="true"></span>
-          Unreal Engine 5 &middot; C++ &amp; Blueprints
-        </div>
-        <h1 class="hero-title">Maged Ahmed<br>Abdelrahman</h1>
-        <p class="hero-tagline">Game Programmer &middot; Gameplay Systems, UI &amp; Live Integration</p>
-        <p class="hero-location">Ismailia, Egypt</p>
+      <canvas class="frontier-dust" id="frontier-dust" aria-hidden="true"></canvas>
 
-        <div class="hero-buttons">
-          <a href="#projects" class="btn">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01"/></svg>
-            Explore Projects
+      <!-- Original hand-inked pine ridge & sun horizon SVG (no Rockstar assets) -->
+      <svg class="hero-horizon" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="sunsetDisc" cx="72%" cy="68%" r="36%">
+            <stop offset="0%" stop-color="#c89d4e" stop-opacity="0.34"/>
+            <stop offset="48%" stop-color="#a61914" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#a61914" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="320" fill="url(#sunsetDisc)"/>
+        <circle cx="1040" cy="215" r="128" fill="none" stroke="#c89d4e" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="14 6"/>
+        <path fill="#140c0a" opacity="0.9" d="M0,260 L90,238 L185,252 L310,218 L430,242 L560,204 L695,232 L820,192 L955,222 L1080,198 L1210,228 L1340,212 L1440,235 L1440,320 L0,320 Z"/>
+        <path fill="#0a0706" d="M0,285 L52,275 L62,250 L68,274 L118,268 L132,238 L139,266 L195,274 L245,260 L254,242 L262,262 L350,278 L420,270 L495,262 L505,244 L513,265 L640,282 L770,272 L890,266 L902,248 L912,268 L980,272 L1018,242 L1026,266 L1095,272 L1175,262 L1185,236 L1194,264 L1255,276 L1335,268 L1348,246 L1356,270 L1440,278 L1440,320 L0,320 Z"/>
+      </svg>
+
+      <div class="hero-layout">
+        <!-- Left Rail: Vertical RDR2 Pause Menu -->
+        <aside class="pause-rail" aria-label="Main menu">
+          <p class="pause-rail-label">
+            <svg aria-hidden="true"><use href="#icon-revolver-side"/></svg>
+            <span>Main Menu</span>
+          </p>
+          <ul class="pause-menu" id="pause-menu">
+            <li class="menu-brush-slider" id="menu-brush-slider" aria-hidden="true"></li>
+            <li>
+              <a href="#about" class="pause-menu-item is-selected">
+                <span class="pause-menu-item-left">
+                  <svg class="pause-menu-pointer" aria-hidden="true"><use href="#icon-pointer"/></svg>
+                  <span>Biography</span>
+                </span>
+                <span class="pause-menu-count">01</span>
+              </a>
+            </li>
+            <li>
+              <a href="#projects" class="pause-menu-item">
+                <span class="pause-menu-item-left">
+                  <svg class="pause-menu-pointer" aria-hidden="true"><use href="#icon-pointer"/></svg>
+                  <span>Projects</span>
+                </span>
+                <span class="pause-menu-count">10</span>
+              </a>
+            </li>
+            <li>
+              <a href="#wip" class="pause-menu-item">
+                <span class="pause-menu-item-left">
+                  <svg class="pause-menu-pointer" aria-hidden="true"><use href="#icon-pointer"/></svg>
+                  <span>Work In Progress</span>
+                </span>
+                <span class="pause-menu-count">WIP</span>
+              </a>
+            </li>
+            <li>
+              <a href="#skills" class="pause-menu-item">
+                <span class="pause-menu-item-left">
+                  <svg class="pause-menu-pointer" aria-hidden="true"><use href="#icon-pointer"/></svg>
+                  <span>Skills / Record</span>
+                </span>
+                <span class="pause-menu-count">03</span>
+              </a>
+            </li>
+            <li>
+              <a href="cv.html" class="pause-menu-item">
+                <span class="pause-menu-item-left">
+                  <svg class="pause-menu-pointer" aria-hidden="true"><use href="#icon-pointer"/></svg>
+                  <span>Curriculum Vitae</span>
+                </span>
+                <span class="pause-menu-count">PDF</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="pause-menu-item">
+                <span class="pause-menu-item-left">
+                  <svg class="pause-menu-pointer" aria-hidden="true"><use href="#icon-pointer"/></svg>
+                  <span>Contact</span>
+                </span>
+                <span class="pause-menu-count">04</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Right Stage: Distressed Title Lockup + RDR2 Stat Cores -->
+        <div class="hero-stage">
+          <p class="hero-kicker">
+            <span class="hero-kicker-bar" aria-hidden="true"></span>
+            <span>Unreal Engine 5 &middot; C++ &amp; Blueprints</span>
+          </p>
+
+          <h1 class="hero-title">
+            Maged Ahmed
+            <span class="line-crimson">Abdelrahman</span>
+          </h1>
+
+          <div class="hero-divider" aria-hidden="true">
+            <span class="hero-divider-rule"></span>
+            <svg class="hero-cylinder" id="hero-cylinder"><use href="#icon-revolver"/></svg>
+            <span class="hero-divider-rule"></span>
+          </div>
+
+          <p class="hero-role">Game Programmer &mdash; Gameplay Systems, UI &amp; Live Integration</p>
+          <p class="hero-meta">Ismailia, Egypt &middot; Zovarix Software Design &amp; Development</p>
+
+          <!-- Authentic RDR2 Circular Stat Cores HUD -->
+          <div class="stat-cores" aria-label="Core specializations">
+            <div class="stat-core">
+              <div class="core-ring-wrap">
+                <svg class="core-ring-svg" viewBox="0 0 50 50" aria-hidden="true">
+                  <circle class="core-ring-track" cx="25" cy="25" r="22"/>
+                  <circle class="core-ring-fill is-crimson" cx="25" cy="25" r="22" style="--core-offset: 16;"/>
+                </svg>
+                <span class="core-glyph" aria-hidden="true"><svg><use href="#icon-revolver"/></svg></span>
+              </div>
+              <div>
+                <span class="core-label-title">UE5 C++</span>
+                <span class="core-label-sub">6 Games Shipped</span>
+              </div>
+            </div>
+
+            <div class="stat-core">
+              <div class="core-ring-wrap">
+                <svg class="core-ring-svg" viewBox="0 0 50 50" aria-hidden="true">
+                  <circle class="core-ring-track" cx="25" cy="25" r="22"/>
+                  <circle class="core-ring-fill is-ochre" cx="25" cy="25" r="22" style="--core-offset: 22;"/>
+                </svg>
+                <span class="core-glyph" aria-hidden="true"><svg><use href="#icon-crosshair"/></svg></span>
+              </div>
+              <div>
+                <span class="core-label-title">Live Ops</span>
+                <span class="core-label-sub">WS &amp; HTTP Hooks</span>
+              </div>
+            </div>
+
+            <div class="stat-core">
+              <div class="core-ring-wrap">
+                <svg class="core-ring-svg" viewBox="0 0 50 50" aria-hidden="true">
+                  <circle class="core-ring-track" cx="25" cy="25" r="22"/>
+                  <circle class="core-ring-fill" cx="25" cy="25" r="22" style="--core-offset: 26;"/>
+                </svg>
+                <span class="core-glyph" aria-hidden="true"><svg><use href="#icon-star"/></svg></span>
+              </div>
+              <div>
+                <span class="core-label-title">UI / AI</span>
+                <span class="core-label-sub">Slate &middot; Agentic Dev</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-rdr">
+              <svg aria-hidden="true"><use href="#icon-crosshair"/></svg>
+              <span>View Projects</span>
+            </a>
+            <a href="cv.html" class="btn-rdr-outline">
+              <svg aria-hidden="true"><use href="#icon-doc"/></svg>
+              <span>View &amp; Download CV</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle RDR2 Console Control Prompt Strip -->
+      <div class="hero-controls-bar" aria-hidden="true">
+        <span class="control-hint"><span class="keycap">&uarr;</span><span class="keycap">&darr;</span> Navigate Menu</span>
+        <span class="control-hint"><span class="keycap">Enter</span> Select</span>
+        <span class="control-hint"><span class="keycap keycap-outline">Esc</span> Top</span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         BIOGRAPHY: Torn-Edge Aged Parchment Journal Spread
+         ================================================================ -->
+    <section id="about" class="parchment-band">
+      <div class="journal-spread reveal">
+        <div class="tintype-wrap">
+          <figure class="tintype-frame" style="margin: 0;">
+            <img src="images/maged.png" alt="Maged Ahmed Abdelrahman" class="tintype-photo" onerror="this.style.display='none';">
+            <figcaption class="tintype-caption">M. A. Abdelrahman &middot; Ismailia</figcaption>
+          </figure>
+
+          <dl class="dossier-specs">
+            <div><dt>Location</dt><dd>Ismailia, Egypt</dd></div>
+            <div><dt>Education</dt><dd>Suez Canal Univ. (CS)</dd></div>
+            <div><dt>Languages</dt><dd>Arabic &middot; English (B2)</dd></div>
+            <div><dt>Studio</dt><dd>Zovarix Software</dd></div>
+          </dl>
+        </div>
+
+        <div class="journal-body">
+          <div class="journal-header">
+            <div>
+              <span class="journal-eyebrow">Field Journal &middot; Entry No. 01</span>
+              <h2 class="journal-title">Biography</h2>
+            </div>
+            <span class="ink-stamp" aria-hidden="true">Active</span>
+          </div>
+
+          <p class="journal-lead">Game Programmer specializing in Unreal Engine 5 with a focus on gameplay systems, interactive mechanics, and live-audience integration.</p>
+          <p>Over the past months I have shipped six complete Unreal Engine 5 games in C++, from core gameplay and Slate/UMG UI to Windows packaging, automation testing, and live-stream integration. I turn requirements into dependable runtime systems, communicate clearly with clients and multidisciplinary teams, and deliver under tight deadlines.</p>
+          <p>I also integrate modern AI-assisted workflows&mdash;including Tripo 3D asset generation, Unreal Engine 5.9 AI capabilities, and agentic development tooling&mdash;to accelerate prototyping, streamline asset pipelines, and iterate faster while maintaining clean, production-ready code.</p>
+
+          <div class="journal-signature">
+            <svg aria-hidden="true"><use href="#icon-revolver"/></svg>
+            <span>Maged Ahmed Abdelrahman &mdash; Unreal Engine 5 Programmer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PROJECTS: Authentic RDR2 Two-Pane Catalogue Browser
+         ================================================================ -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Shipped Entries &middot; No. 02</span>
+          <div class="section-title-wrap">
+            <h2 class="section-title">Projects</h2>
+          </div>
+          <p class="section-subtitle">Select any entry to inspect its engineering profile, screenshot plate, and full breakdown.</p>
+        </div>
+
+        <div class="catalogue-tabs" role="tablist" aria-label="Filter projects">
+          <button class="catalogue-tab is-active" type="button" data-filter="all" role="tab" aria-selected="true">All (10)</button>
+          <button class="catalogue-tab" type="button" data-filter="zovarix" role="tab" aria-selected="false">Zovarix &middot; LIVE (6)</button>
+          <button class="catalogue-tab" type="button" data-filter="other" role="tab" aria-selected="false">Jams &amp; Graduation (4)</button>
+        </div>
+
+        <!-- Desktop Two-Pane RDR2 Browser -->
+        <div class="catalogue-browser reveal" id="catalogue-browser">
+          <div class="catalogue-list-pane">
+            <div class="catalogue-list-header">
+              <span>Index</span>
+              <span>Category</span>
+            </div>
+            <div class="catalogue-list-wrap" id="catalogue-list-wrap">
+              <div class="catalogue-brush-slider" id="catalogue-brush-slider" aria-hidden="true"></div>
+              <button type="button" class="catalogue-item is-active" data-project="green-cut" data-category="zovarix">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">01</span><span class="catalogue-item-title">Green Cut</span></span>
+                <span class="catalogue-item-tag">UE5 C++</span>
+              </button>
+              <button type="button" class="catalogue-item" data-project="vault-scoop" data-category="zovarix">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">02</span><span class="catalogue-item-title">Vault Scoop</span></span>
+                <span class="catalogue-item-tag">WebSocket</span>
+              </button>
+              <button type="button" class="catalogue-item" data-project="road-rush-2" data-category="zovarix">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">03</span><span class="catalogue-item-title">Road Rush 2</span></span>
+                <span class="catalogue-item-tag">Vehicle</span>
+              </button>
+              <button type="button" class="catalogue-item" data-project="camel-race" data-category="zovarix">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">04</span><span class="catalogue-item-title">Camel Race</span></span>
+                <span class="catalogue-item-tag">HTTP API</span>
+              </button>
+              <button type="button" class="catalogue-item" data-project="skytower" data-category="zovarix">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">05</span><span class="catalogue-item-title">SkyTower</span></span>
+                <span class="catalogue-item-tag">C++ / BP</span>
+              </button>
+              <button type="button" class="catalogue-item" data-project="flying-bird" data-category="zovarix">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">06</span><span class="catalogue-item-title">Flying Bird</span></span>
+                <span class="catalogue-item-tag">C++ / BP</span>
+              </button>
+              <button type="button" class="catalogue-item" data-project="experience" data-category="other">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">07</span><span class="catalogue-item-title">Experience</span></span>
+                <span class="catalogue-item-tag">ConvAI</span>
+              </button>
+              <button type="button" class="catalogue-item" data-project="size-matters" data-category="other">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">08</span><span class="catalogue-item-title">Size Matters</span></span>
+                <span class="catalogue-item-tag">Game Jam</span>
+              </button>
+              <button type="button" class="catalogue-item" data-project="denshway" data-category="other">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">09</span><span class="catalogue-item-title">Denshway Revenge</span></span>
+                <span class="catalogue-item-tag">Game Jam</span>
+              </button>
+              <button type="button" class="catalogue-item" data-project="dungeon" data-category="other">
+                <span class="catalogue-item-left"><span class="catalogue-item-num">10</span><span class="catalogue-item-title">Dungeon Rider</span></span>
+                <span class="catalogue-item-tag">Blueprints</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="catalogue-preview" id="catalogue-preview" aria-live="polite">
+            <div>
+              <div class="preview-image-frame">
+                <span class="preview-plate-badge" id="preview-badge">Entry 01 &middot; Zovarix</span>
+                <img src="images/projects/green-cut/1.png" alt="Green Cut" class="preview-image" id="preview-image">
+              </div>
+
+              <p class="preview-kicker" id="preview-kicker">Unreal Engine 5.8 &middot; Pure C++ &middot; Slate UI</p>
+              <h3 class="preview-title" id="preview-title">Green Cut</h3>
+              <p class="preview-desc" id="preview-desc">First-person clearing game with two runtime-built maps (Sunflower Field &amp; Winter Palace), a 20 cm snow height-field across 56 mesh chunks, 12 viewer-triggered events, and cinematic shows.</p>
+
+              <!-- RDR2 Weapon-Style Engineering Profile Bars -->
+              <div class="rdr-stats-grid" id="preview-stats">
+                <div class="rdr-stat-row">
+                  <span class="rdr-stat-label"><span>C++ Gameplay Systems</span><span id="stat-v-0">10/10</span></span>
+                  <div class="rdr-ticks" id="stat-t-0"></div>
+                </div>
+                <div class="rdr-stat-row">
+                  <span class="rdr-stat-label"><span>Slate / UMG UI</span><span id="stat-v-1">9/10</span></span>
+                  <div class="rdr-ticks" id="stat-t-1"></div>
+                </div>
+                <div class="rdr-stat-row">
+                  <span class="rdr-stat-label"><span>Live Integration</span><span id="stat-v-2">8/10</span></span>
+                  <div class="rdr-ticks" id="stat-t-2"></div>
+                </div>
+                <div class="rdr-stat-row">
+                  <span class="rdr-stat-label"><span>Runtime Optimization</span><span id="stat-v-3">9/10</span></span>
+                  <div class="rdr-ticks" id="stat-t-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-footer">
+              <div class="preview-meta-spec" id="preview-spec"><strong>Build:</strong> Open &amp; Sign-in Win64 Shipping &nbsp;|&nbsp; <strong>Events:</strong> 12</div>
+              <a href="project-green-cut.html" class="btn-rdr" id="preview-link">
+                <span>Inspect Full Page</span>
+                <svg aria-hidden="true"><use href="#icon-pointer"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile / Tablet Stacked Catalogue Plates (<980px) -->
+        <div class="projects-mobile-grid" id="projects-mobile-grid">
+          <article class="mobile-plate-card" data-category="zovarix">
+            <img src="images/projects/green-cut/1.png" alt="Green Cut" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">01 &middot; UE5 C++ &middot; Slate UI</span>
+              <h3 class="mobile-plate-title">Green Cut</h3>
+              <p class="mobile-plate-desc">First-person clearing game with two runtime-built maps, a 20 cm snow height-field, and 12 viewer events.</p>
+              <a href="project-green-cut.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+          <article class="mobile-plate-card" data-category="zovarix">
+            <img src="images/projects/vault-scoop/1.png" alt="Vault Scoop" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">02 &middot; UE5 C++ &middot; WebSocket</span>
+              <h3 class="mobile-plate-title">Vault Scoop</h3>
+              <p class="mobile-plate-desc">Three-site scooping game with a WebSocket gift plugin, queued action runner, and 64-bit pile pooling.</p>
+              <a href="project-vault-scoop.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+          <article class="mobile-plate-card" data-category="zovarix">
+            <img src="images/projects/road-rush-2/1.png" alt="Road Rush 2" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">03 &middot; UE5 C++ &middot; Vehicle</span>
+              <h3 class="mobile-plate-title">Road Rush 2</h3>
+              <p class="mobile-plate-desc">Arcade driving survival across 3 biomes &amp; 4 cars with clean-pass scoring and 14 data-table actions.</p>
+              <a href="project-road-rush-2.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+          <article class="mobile-plate-card" data-category="zovarix">
+            <img src="images/projects/camel-race/1.jpg" alt="Camel Race" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">04 &middot; UE5 C++ &middot; HTTP Server</span>
+              <h3 class="mobile-plate-title">Camel Race</h3>
+              <p class="mobile-plate-desc">Live viewer racing with a 6-route HTTP webhook server, race director, 7 gift actions, and Python app.</p>
+              <a href="project-camel-race.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+          <article class="mobile-plate-card" data-category="zovarix">
+            <img src="images/projects/skytower/1.png" alt="SkyTower" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">05 &middot; UE5 C++ &amp; BP</span>
+              <h3 class="mobile-plate-title">SkyTower</h3>
+              <p class="mobile-plate-desc">Vertical platformer with 3 themes, windowed chunk generation, momentum jumps, and bomb health.</p>
+              <a href="project-skytower.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+          <article class="mobile-plate-card" data-category="zovarix">
+            <img src="images/projects/flying-bird/1.png" alt="Flying Bird" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">06 &middot; UE5 C++ &amp; BP</span>
+              <h3 class="mobile-plate-title">Flying Bird</h3>
+              <p class="mobile-plate-desc">Side-view flying survival with 14 help/hinder actions, directional pushes, freeze, and camera flip.</p>
+              <a href="project-flying-bird.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+          <article class="mobile-plate-card" data-category="other">
+            <img src="images/experience-thumbnail.png" alt="Experience" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">07 &middot; Graduation &middot; ConvAI</span>
+              <h3 class="mobile-plate-title">Experience</h3>
+              <p class="mobile-plate-desc">3D tourism simulation with an AI voice tour guide and bidirectional HTTP sync to a mobile app.</p>
+              <a href="project-experience.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+          <article class="mobile-plate-card" data-category="other">
+            <img src="images/size-matters.jpg" alt="Size Matters" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">08 &middot; Game Jam</span>
+              <h3 class="mobile-plate-title">Size Matters</h3>
+              <p class="mobile-plate-desc">3D puzzle built around a dynamic shrink-ray mechanic and physics-driven actor interactions.</p>
+              <a href="project-size-matters.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+          <article class="mobile-plate-card" data-category="other">
+            <img src="images/denshway-revenge.jpg" alt="Denshway Revenge" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">09 &middot; Game Jam</span>
+              <h3 class="mobile-plate-title">Denshway Revenge</h3>
+              <p class="mobile-plate-desc">Historical-themed third-person action prototype with AI behavior, Anim Montages, and combat logic.</p>
+              <a href="project-denshway.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+          <article class="mobile-plate-card" data-category="other">
+            <img src="images/dungeon-rider.jpg" alt="Dungeon Rider" loading="lazy">
+            <div class="mobile-plate-body">
+              <span class="mobile-plate-kicker">10 &middot; Blueprints</span>
+              <h3 class="mobile-plate-title">Dungeon Rider</h3>
+              <p class="mobile-plate-desc">Structured gameplay systems and interactive mechanics built with Blueprint actor communication.</p>
+              <a href="project-dungeon.html" class="btn-rdr" style="width:100%;">Inspect Full Page</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORK IN PROGRESS: Pinned Field Photo (Image + Name Only)
+         ================================================================ -->
+    <section id="wip" class="wip-section">
+      <div class="container">
+        <div class="wip-plate reveal">
+          <div class="wip-plate-header">
+            <h2 class="wip-heading">Work In Progress</h2>
+            <span class="wip-stamp">In Progress</span>
+          </div>
+          <div class="wip-photo-frame">
+            <img src="images/projects/road-rush-remake/1.jpg" alt="Project Road Rush Remake" class="wip-image" loading="lazy">
+          </div>
+          <p class="wip-caption">Project Road Rush Remake</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SKILLS & EXPERIENCE: Double-Page Camp Ledger Book Spread
+         ================================================================ -->
+    <section id="skills" class="ledger-band">
+      <div class="ledger-book reveal">
+        <!-- Left Page: Technical Skills -->
+        <div class="ledger-page">
+          <div class="ledger-page-head">
+            <h2 class="ledger-page-title">Technical Skills</h2>
+            <span class="ledger-page-num">Ledger &middot; p. I</span>
+          </div>
+
+          <div class="ledger-skill-block">
+            <h3 class="ledger-skill-heading">
+              <svg aria-hidden="true"><use href="#icon-revolver"/></svg>
+              <span>Engine &amp; Build Pipeline</span>
+            </h3>
+            <ul class="ledger-skill-list">
+              <li>Unreal Engine 5 (C++ &amp; Blueprints)</li>
+              <li>Visual Studio 2022 &amp; Git</li>
+              <li>Unreal Automation Tests</li>
+              <li>Windows Packaging (BuildCookRun)</li>
+              <li>Unity &amp; C# (Basic Knowledge)</li>
+            </ul>
+          </div>
+
+          <div class="ledger-skill-block">
+            <h3 class="ledger-skill-heading">
+              <svg aria-hidden="true"><use href="#icon-star"/></svg>
+              <span>Gameplay &amp; Systems</span>
+            </h3>
+            <ul class="ledger-skill-list">
+              <li>Core Gameplay Loops &amp; Systems Design</li>
+              <li>Vehicle &amp; Movement Systems</li>
+              <li>Scoring, Progression &amp; SaveGame</li>
+              <li>Structured JSON Data Export</li>
+              <li>C++ &harr; Blueprint Communication</li>
+            </ul>
+          </div>
+
+          <div class="ledger-skill-block">
+            <h3 class="ledger-skill-heading">
+              <svg aria-hidden="true"><use href="#icon-crosshair"/></svg>
+              <span>Live Integration, UI &amp; Optimization</span>
+            </h3>
+            <ul class="ledger-skill-list">
+              <li>TikTok LIVE Integration &amp; Event Queues</li>
+              <li>WebSocket &amp; HTTP/REST (JSON)</li>
+              <li>Slate &amp; UMG Menus / HUDs</li>
+              <li>Procedural Meshes &amp; Niagara VFX</li>
+              <li>Instancing &amp; Object Pooling</li>
+            </ul>
+          </div>
+
+          <div class="ledger-skill-block">
+            <h3 class="ledger-skill-heading">
+              <svg aria-hidden="true"><use href="#icon-compass"/></svg>
+              <span>AI, Animation &amp; Tooling</span>
+            </h3>
+            <ul class="ledger-skill-list">
+              <li>Agentic Development &amp; AI-Assisted Workflows</li>
+              <li>Tripo 3D Asset Pipeline &amp; UE 5.9 AI Features</li>
+              <li>AI Behavior, Perception &amp; Pawn Sensing</li>
+              <li>Anim Montages, State Machines &amp; Anim BPs</li>
+              <li>Python (Tools &amp; Automated Testing)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Page: Service Record (Experience) -->
+        <div class="ledger-page">
+          <div class="ledger-page-head">
+            <h2 class="ledger-page-title">Service Record</h2>
+            <span class="ledger-page-num">Ledger &middot; p. II</span>
+          </div>
+
+          <article class="ledger-exp-entry">
+            <div class="ledger-exp-top">
+              <h3 class="ledger-exp-company">Zovarix Software Design &amp; Dev</h3>
+              <span class="ledger-exp-badge">6 Shipped</span>
+            </div>
+            <p class="ledger-exp-role">Game Developer &middot; Sep 2026 &ndash; Present (4 Months) &middot; Ismailia, Egypt</p>
+            <ul class="ledger-exp-bullets">
+              <li>Delivered six TikTok LIVE interactive games in Unreal Engine 5 (C++ &amp; Blueprints).</li>
+              <li>Engineered core gameplay systems: movement, driving, scoring, and viewer-triggered actions.</li>
+              <li>Connected games via WebSocket plugins and embedded HTTP webhook servers.</li>
+              <li>Built Slate/UMG menus, HUDs, and settings screens.</li>
+              <li>Handled testing and Windows packaging for Open and Sign-in builds.</li>
+            </ul>
+          </article>
+
+          <article class="ledger-exp-entry">
+            <div class="ledger-exp-top">
+              <h3 class="ledger-exp-company">Runproff LLC</h3>
+              <span class="ledger-exp-badge">Client Sim</span>
+            </div>
+            <p class="ledger-exp-role">Game Developer &middot; Jul 2025 &ndash; Sep 2025 (3 Months) &middot; Alexandria, Egypt</p>
+            <ul class="ledger-exp-bullets">
+              <li>Developed a Blueprint-based palletizer system for optimized box placement.</li>
+              <li>Built a local database using Unreal&rsquo;s SaveGame system.</li>
+              <li>Turned client requirements and placement math into a working simulation.</li>
+              <li>Exported all user-entered and interacted data as structured JSON.</li>
+            </ul>
+          </article>
+
+          <div class="ledger-totals">
+            <div>
+              <span class="ledger-total-val">06 Games</span>
+              <span class="ledger-total-lbl">Shipped UE5 C++ Titles</span>
+            </div>
+            <div>
+              <span class="ledger-total-val">07 Months</span>
+              <span class="ledger-total-lbl">Industry Experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CONTACT: Stark RDR2 Contact Sheet
+         ================================================================ -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Get In Touch &middot; No. 04</span>
+          <div class="section-title-wrap">
+            <h2 class="section-title">Contact</h2>
+          </div>
+          <p class="section-subtitle">Available for Unreal Engine 5 Gameplay Programmer roles and freelance systems work.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=magedahmedgamedev@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-strip">
+            <svg class="contact-strip-icon" aria-hidden="true"><use href="#icon-mail"/></svg>
+            <span class="contact-strip-label">Email</span>
+            <span class="contact-strip-value">magedahmedgamedev@gmail.com</span>
           </a>
-          <a href="cv.html" class="btn btn-outline">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            View &amp; Download CV
+
+          <a href="tel:01061006562" class="contact-strip">
+            <svg class="contact-strip-icon" aria-hidden="true"><use href="#icon-phone"/></svg>
+            <span class="contact-strip-label">Phone</span>
+            <span class="contact-strip-value">01061006562</span>
           </a>
-          <a href="#contact" class="btn btn-outline">Contact</a>
-        </div>
-      </div>
-    </section>
 
-    <section id="about" class="section about">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Profile</span>
-          <h2 class="section-title">About Me</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-photo-wrap">
-            <img src="images/maged.png" alt="Maged Ahmed Abdelrahman" class="about-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="about-photo-placeholder" aria-hidden="true">M.A.</div>
-          </div>
-          <div class="about-text">
-            <p class="lead">Game Programmer specializing in Unreal Engine 5 with a focus on gameplay systems, interactive mechanics, and live-audience integration.</p>
-            <p>Over the past months I have shipped six complete Unreal Engine 5 games in C++, from core gameplay and UI to packaging, testing, and live-stream integration. I turn requirements into working systems, communicate well with clients and teams, and deliver under tight deadlines.</p>
-            <div class="about-meta-pills">
-              <span class="meta-pill">Suez Canal University (CS)</span>
-              <span class="meta-pill">Arabic: Native</span>
-              <span class="meta-pill">English: B2</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Shipped &amp; Featured Work</span>
-          <h2 class="section-title">Projects</h2>
-          <p class="section-subtitle">Click any project to inspect its gameplay systems, technical architecture, and screenshots.</p>
-        </div>
-
-        <div class="project-filters" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn is-active" type="button" data-filter="all">All (10)</button>
-          <button class="filter-btn" type="button" data-filter="zovarix">Zovarix &middot; UE5 LIVE (6)</button>
-          <button class="filter-btn" type="button" data-filter="other">Jams &amp; Graduation (4)</button>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card" data-category="zovarix">
-            <a href="project-green-cut.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/projects/green-cut/1.png" alt="Green Cut" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 C++</span>
-                  <span class="project-tag">Slate UI</span>
-                  <span class="project-tag tag-amber">TikTok LIVE</span>
-                </div>
-                <h3 class="project-title">Green Cut</h3>
-                <p class="project-desc">First-person clearing game with two runtime-built maps, a 20 cm snow height-field, 12 viewer events, and cinematic shows.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card" data-category="zovarix">
-            <a href="project-vault-scoop.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/projects/vault-scoop/1.png" alt="Vault Scoop" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 C++</span>
-                  <span class="project-tag">WebSocket</span>
-                  <span class="project-tag tag-amber">Instancing</span>
-                </div>
-                <h3 class="project-title">Vault Scoop</h3>
-                <p class="project-desc">First-person scooping game across three sites with a WebSocket gift plugin, queued action runner, and 64-bit pile pooling.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card" data-category="zovarix">
-            <a href="project-road-rush-2.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/projects/road-rush-2/1.png" alt="Road Rush 2" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 C++</span>
-                  <span class="project-tag">Vehicle</span>
-                  <span class="project-tag tag-amber">14 Actions</span>
-                </div>
-                <h3 class="project-title">Road Rush 2</h3>
-                <p class="project-desc">Arcade driving survival across 3 biomes &amp; 4 cars with clean-pass scoring, data-table audience actions, and two-stage loading.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card" data-category="zovarix">
-            <a href="project-camel-race.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/projects/camel-race/1.jpg" alt="Camel Race" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 C++</span>
-                  <span class="project-tag">HTTP Server</span>
-                  <span class="project-tag tag-amber">Niagara</span>
-                </div>
-                <h3 class="project-title">Camel Race</h3>
-                <p class="project-desc">Live viewer camel racing with an embedded 6-route HTTP webhook server, race director, 7 gift actions, and Python test app.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card" data-category="zovarix">
-            <a href="project-skytower.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/projects/skytower/1.png" alt="SkyTower" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 C++ &amp; BP</span>
-                  <span class="project-tag">RunnerFramework</span>
-                </div>
-                <h3 class="project-title">SkyTower</h3>
-                <p class="project-desc">Vertical platformer with 3 themes, windowed chunk generation, momentum-scaled jumping, combo scoring, and bomb health.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card" data-category="zovarix">
-            <a href="project-flying-bird.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/projects/flying-bird/1.png" alt="Flying Bird" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 C++ &amp; BP</span>
-                  <span class="project-tag tag-amber">14+1 Actions</span>
-                </div>
-                <h3 class="project-title">Flying Bird</h3>
-                <p class="project-desc">Side-view flying survival with 14 help/hinder actions, segmented directional pushes, freeze/camera-flip, and win-hold rules.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card" data-category="other">
-            <a href="project-experience.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/experience-thumbnail.png" alt="Experience Graduation Project" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 Blueprints</span>
-                  <span class="project-tag">ConvAI</span>
-                  <span class="project-tag tag-amber">Graduation</span>
-                </div>
-                <h3 class="project-title">Experience</h3>
-                <p class="project-desc">Immersive 3D tourism simulation with an AI voice tour guide and bidirectional HTTP sync with a companion mobile app.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card" data-category="other">
-            <a href="project-size-matters.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/size-matters.jpg" alt="Size Matters" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 Blueprints</span>
-                  <span class="project-tag tag-amber">Game Jam</span>
-                </div>
-                <h3 class="project-title">Size Matters</h3>
-                <p class="project-desc">3D puzzle game built around a dynamic shrink-ray scaling mechanic and physics-driven actor interactions.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card" data-category="other">
-            <a href="project-denshway.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/denshway-revenge.jpg" alt="Denshway Revenge" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 Blueprints</span>
-                  <span class="project-tag tag-amber">Game Jam</span>
-                </div>
-                <h3 class="project-title">Denshway Revenge</h3>
-                <p class="project-desc">Historical-themed third-person action prototype featuring AI behavior systems, Anim Montages, and combat state logic.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card" data-category="other">
-            <a href="project-dungeon.html" class="project-link">
-              <div class="project-image-wrap">
-                <img src="images/dungeon-rider.jpg" alt="Dungeon Rider" class="project-image" onerror="this.src='images/placeholder.svg';">
-              </div>
-              <div class="project-body">
-                <div class="project-tags">
-                  <span class="project-tag">UE5 Blueprints</span>
-                  <span class="project-tag">Gameplay</span>
-                </div>
-                <h3 class="project-title">Dungeon Rider</h3>
-                <p class="project-desc">Structured gameplay systems and interactive mechanics built with clean Blueprint actor communication.</p>
-                <span class="project-cta">View Breakdown <svg class="cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </div>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section skills">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Capabilities &amp; Track Record</span>
-          <h2 class="section-title">Skills &amp; Experience</h2>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3 class="skill-group-title">Engine &amp; Build Pipeline</h3>
-            <div class="skill-chips">
-              <span class="skill-chip">Unreal Engine 5 (C++ &amp; BP)</span>
-              <span class="skill-chip">Visual Studio 2022</span>
-              <span class="skill-chip">Git</span>
-              <span class="skill-chip">Unreal Automation Tests</span>
-              <span class="skill-chip">Windows Packaging (BuildCookRun)</span>
-              <span class="skill-chip">Unity &amp; C# (Basics)</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3 class="skill-group-title">Gameplay &amp; Systems</h3>
-            <div class="skill-chips">
-              <span class="skill-chip">Core Gameplay Loops</span>
-              <span class="skill-chip">Vehicle &amp; Movement Systems</span>
-              <span class="skill-chip">Scoring &amp; Progression</span>
-              <span class="skill-chip">SaveGame &amp; JSON Export</span>
-              <span class="skill-chip">Puzzle Mechanics</span>
-              <span class="skill-chip">C++ &harr; Blueprint Architecture</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3 class="skill-group-title">Live Integration, UI &amp; Optimization</h3>
-            <div class="skill-chips">
-              <span class="skill-chip">TikTok LIVE Integration</span>
-              <span class="skill-chip">WebSocket &amp; HTTP/REST</span>
-              <span class="skill-chip">Auth Flows &amp; Event Queues</span>
-              <span class="skill-chip">Slate &amp; UMG HUDs</span>
-              <span class="skill-chip">Procedural Meshes &amp; Niagara</span>
-              <span class="skill-chip">Instancing &amp; Pooling</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3 class="skill-group-title">AI, Animation &amp; Tooling</h3>
-            <div class="skill-chips">
-              <span class="skill-chip">AI Behavior &amp; Perception</span>
-              <span class="skill-chip">Pawn Sensing</span>
-              <span class="skill-chip">Anim Montages &amp; State Machines</span>
-              <span class="skill-chip">Animation Blueprints</span>
-              <span class="skill-chip">Python (Tools &amp; Testing)</span>
-              <span class="skill-chip">Client &amp; Team Collaboration</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="experience-grid">
-          <div class="experience-card">
-            <h3 class="experience-role">Game Developer &mdash; Zovarix Software Design &amp; Development</h3>
-            <div class="experience-meta">Sep 2026 &ndash; Present (4 months) &middot; Ismailia, Egypt</div>
-            <p>Delivered six TikTok LIVE interactive games in Unreal Engine 5 (C++ &amp; Blueprints): core movement, driving, scoring, and audience-triggered actions, WebSocket &amp; HTTP webhook integrations, Slate/UMG UIs, automation tests, and Open/Sign-in Windows packaging.</p>
-          </div>
-
-          <div class="experience-card exp-secondary">
-            <h3 class="experience-role">Game Developer &mdash; Runproff LLC</h3>
-            <div class="experience-meta">Jul 2025 &ndash; Sep 2025 (3 months) &middot; Alexandria, Egypt</div>
-            <p>Developed a Blueprint-based palletizer system in Unreal Engine with a local SaveGame database, industrial box-placement math, and structured JSON export tailored to client simulation requirements.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Get In Touch</span>
-          <h2 class="section-title">Contact</h2>
-        </div>
-        <div class="contact-links">
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=magedahmedgamedev@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-link"><span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>magedahmedgamedev@gmail.com</a>
-          <a href="tel:01061006562" class="contact-link"><span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>01061006562</a>
-          <a href="https://www.linkedin.com/in/maged-ahmed-gamedeveloper/" target="_blank" rel="noopener noreferrer" class="contact-link"><span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>LinkedIn</a>
+          <a href="https://www.linkedin.com/in/maged-ahmed-gamedeveloper/" target="_blank" rel="noopener noreferrer" class="contact-strip">
+            <svg class="contact-strip-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+            <span class="contact-strip-label">LinkedIn</span>
+            <span class="contact-strip-value">maged-ahmed-gamedeveloper</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; Maged Ahmed Abdelrahman &middot; Unreal Engine 5 Game Programmer</p>
+    <div class="footer-inner">
+      <span>&copy; Maged Ahmed Abdelrahman &middot; Unreal Engine 5 Game Programmer</span>
+      <a href="#hero" class="footer-top-btn">
+        <svg width="14" height="14" aria-hidden="true"><use href="#icon-up"/></svg>
+        <span>Top</span>
+      </a>
+    </div>
   </footer>
 
   <script src="script.js"></script>

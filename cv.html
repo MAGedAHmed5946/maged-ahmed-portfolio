@@ -6,24 +6,45 @@
   <title>CV - Maged Ahmed Abdelrahman | Game Programmer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/chinese-rocks" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/redemption" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cv.css">
 </head>
 <body>
-  <div class="grain"></div>
-  <div class="vignette"></div>
-
-  <header class="site-header">
-    <nav class="nav">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="index.html#about" class="nav-link">About</a>
-      <a href="index.html#projects" class="nav-link">Projects</a>
-      <a href="index.html#skills" class="nav-link">Skills</a>
-      <a href="index.html#contact" class="nav-link">Contact</a>
-      <a href="cv.html" class="nav-link nav-link-cv">View CV</a>
-    </nav>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark">
+        <svg class="brand-revolver" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/><circle cx="32" cy="32" r="4.5" fill="currentColor"/><circle cx="32" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="45.8" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="45.8" cy="40" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="32" cy="48" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18.2" cy="40" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18.2" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        <span>Maged Ahmed</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html#hero" class="nav-link">Home</a>
+        <a href="index.html#about" class="nav-link">Biography</a>
+        <a href="index.html#projects" class="nav-link">Projects</a>
+        <a href="index.html#skills" class="nav-link">Skills</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="cv/Maged%20Ahmed%20CV%20.pdf" class="header-cta" download="Maged Ahmed CV.pdf">PDF</a>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2.2"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2.2"/><line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2.2"/></svg>
+      </button>
+    </div>
   </header>
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Site menu">
+    <button class="mobile-drawer-close" type="button" id="drawer-close" aria-label="Close menu">&times;</button>
+    <ul class="mobile-drawer-list">
+      <li><a href="index.html#hero"><span>Home</span></a></li>
+      <li><a href="index.html#about"><span>Biography</span></a></li>
+      <li><a href="index.html#projects"><span>Projects</span></a></li>
+      <li><a href="index.html#skills"><span>Skills &amp; Record</span></a></li>
+      <li><a href="index.html#contact"><span>Contact</span></a></li>
+      <li><a href="cv/Maged%20Ahmed%20CV%20.pdf" download="Maged Ahmed CV.pdf" style="color: var(--ochre);"><span>Download PDF</span></a></li>
+    </ul>
+  </div>
 
   <main class="cv-main">
     <div class="cv-container">
@@ -32,7 +53,7 @@
       <header class="cv-header">
         <h1 class="cv-name">Maged Ahmed Abdelrahman</h1>
         <p class="cv-title">Game Programmer | Unreal Engine 5 (C++ &amp; Blueprints)</p>
-        <a href="cv/Maged%20Ahmed%20CV%20.pdf" class="btn btn-download" download="Maged Ahmed CV.pdf">Download PDF</a>
+        <a href="cv/Maged%20Ahmed%20CV%20.pdf" class="btn-rdr" download="Maged Ahmed CV.pdf">Download PDF</a>
       </header>
 
       <section class="cv-section">
@@ -58,6 +79,7 @@
           <li><strong>Live &amp; Network Integration:</strong> TikTok LIVE event integration, WebSocket and HTTP/REST (JSON), authentication flows, event queues.</li>
           <li><strong>UI &amp; Visuals:</strong> Slate and UMG, HUD design, Niagara effects, procedural meshes, performance optimization (instancing, pooling).</li>
           <li><strong>AI &amp; Animation:</strong> AI behavior, Pawn Sensing and AI Perception, Anim Montages, state machines, Animation Blueprints.</li>
+          <li><strong>AI-Assisted Workflows:</strong> Agentic development workflows, Unreal Engine 5.9 AI-assisted features, and Tripo 3D asset generation pipelines for rapid prototyping and iteration.</li>
           <li><strong>Programming:</strong> C++, Blueprints, C++ and Blueprint communication, Object-Oriented Programming, Python (tools and testing).</li>
           <li><strong>Collaboration:</strong> Working with artists and sound designers; client communication.</li>
         </ul>
@@ -66,7 +88,7 @@
       <section class="cv-section">
         <h2 class="cv-section-title">Work Experience</h2>
         <div class="cv-job">
-          <h3 class="cv-job-title">Game Developer &mdash; Zovarix Software Design &amp; Development <span class="cv-job-duration">(4 months &ndash; Present)</span></h3>
+          <h3 class="cv-job-title">Game Developer &mdash; Zovarix Software Design &amp; Development <span class="cv-job-duration">(Sep 2026 &ndash; Present &middot; 4 months)</span></h3>
           <ul class="cv-list">
             <li>Delivered six TikTok LIVE interactive games in Unreal Engine 5, where viewers&rsquo; gifts trigger in-game actions that help or hinder the streamer.</li>
             <li>Worked on core gameplay systems in C++: movement, driving, scoring and audience-triggered actions.</li>
@@ -77,7 +99,7 @@
         </div>
 
         <div class="cv-job">
-          <h3 class="cv-job-title">Game Developer &mdash; Runproff LLC, Alexandria, Egypt <span class="cv-job-duration">(3 months)</span></h3>
+          <h3 class="cv-job-title">Game Developer &mdash; Runproff LLC, Alexandria, Egypt <span class="cv-job-duration">(Jul 2025 &ndash; Sep 2025 &middot; 3 months)</span></h3>
           <ul class="cv-list">
             <li>Developed a palletizer system in Unreal Engine using a Blueprint-based architecture.</li>
             <li>Built a local database and save system using Unreal&rsquo;s SaveGame system.</li>
@@ -150,5 +172,12 @@
       </section>
     </div>
   </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; Maged Ahmed Abdelrahman &middot; Unreal Engine 5 Game Programmer</span>
+      <a href="index.html" class="footer-top-btn">&larr; Home</a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>

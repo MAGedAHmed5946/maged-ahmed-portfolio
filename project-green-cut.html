@@ -6,28 +6,45 @@
   <title>Green Cut - Maged Ahmed Abdelrahman | Game Programmer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/chinese-rocks" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/redemption" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cv.css">
-  <style>
-    .project-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.75rem; font-size: 0.95rem; color: var(--muted, #b8b0a2); }
-    .project-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
-    .project-gallery img { width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); object-fit: cover; aspect-ratio: 16/9; }
-    .project-main-image { width: 100%; border-radius: 8px; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); }
-    .project-trailer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: 2rem; }
-  </style>
 </head>
 <body>
-  <div class="grain"></div>
-  <div class="vignette"></div>
-
-  <header class="site-header">
-    <nav class="nav">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="index.html#projects" class="nav-link">Projects</a>
-      <a href="cv.html" class="nav-link nav-link-cv">View CV</a>
-    </nav>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark">
+        <svg class="brand-revolver" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/><circle cx="32" cy="32" r="4.5" fill="currentColor"/><circle cx="32" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="45.8" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="45.8" cy="40" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="32" cy="48" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18.2" cy="40" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18.2" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        <span>Maged Ahmed</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html#hero" class="nav-link">Home</a>
+        <a href="index.html#about" class="nav-link">Biography</a>
+        <a href="index.html#projects" class="nav-link is-active">Projects</a>
+        <a href="index.html#skills" class="nav-link">Skills</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="cv.html" class="header-cta">CV</a>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2.2"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2.2"/><line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2.2"/></svg>
+      </button>
+    </div>
   </header>
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Site menu">
+    <button class="mobile-drawer-close" type="button" id="drawer-close" aria-label="Close menu">&times;</button>
+    <ul class="mobile-drawer-list">
+      <li><a href="index.html#hero"><span>Home</span></a></li>
+      <li><a href="index.html#about"><span>Biography</span></a></li>
+      <li><a href="index.html#projects"><span>Projects</span></a></li>
+      <li><a href="index.html#skills"><span>Skills &amp; Record</span></a></li>
+      <li><a href="index.html#contact"><span>Contact</span></a></li>
+      <li><a href="cv.html" style="color: var(--ochre);"><span>View CV</span></a></li>
+    </ul>
+  </div>
 
   <main class="cv-main">
     <div class="cv-container">
@@ -64,7 +81,7 @@
         <ul class="cv-list">
           <li><strong>100% Runtime-Built Worlds in C++:</strong> Empty base levels populated procedurally at runtime&mdash;including a 160 &times; 160 Nanite sunflower grid (up to 25,600 plants) and a 20 cm snow height-field across 56 procedural mesh chunks supporting live digging and climbable snow hills.</li>
           <li><strong>Hidden Reserve System:</strong> Handles massive audience additions (up to billions) by expanding visible geometry up to map thresholds and storing overflow in a hidden reserve that depletes before visible geometry shrinks.</li>
-          <li><strong>Shared Slate UI &amp; Dual Packaging:</strong> Complete menu, Run Setup, tool shop, HUD, settings, and results receipt built in Slate (`GreenUI`), packaged via `BuildCookRun` into both <em>Open</em> and <em>Sign-in</em> (`GET /api/session`, `POST /api/login`, `POST /api/play`) Windows Shipping builds, verified with headless automation suites.</li>
+          <li><strong>Shared Slate UI &amp; Dual Packaging:</strong> Complete menu, Run Setup, tool shop, HUD, settings, and results receipt built in Slate (<code>GreenUI</code>), packaged via <code>BuildCookRun</code> into both <em>Open</em> and <em>Sign-in</em> (<code>GET /api/session</code>, <code>POST /api/login</code>, <code>POST /api/play</code>) Windows Shipping builds, verified with headless automation suites.</li>
         </ul>
       </section>
 
@@ -82,14 +99,17 @@
       </section>
 
       <div class="project-trailer-row">
-        <span style="color: var(--muted, #b8b0a2); font-size: 0.95rem;">Gameplay Trailer</span>
-        <a href="https://youtu.be/c0WY-l-iPOM?si=4YqaOZ3WfKA_A1td" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Trailer on YouTube</a>
+        <span>Gameplay Trailer</span>
+        <a href="https://youtu.be/c0WY-l-iPOM?si=4YqaOZ3WfKA_A1td" target="_blank" rel="noopener noreferrer" class="btn-rdr-outline">Watch Trailer on YouTube</a>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; Maged Ahmed Abdelrahman | Game Programmer</p>
+    <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; Maged Ahmed Abdelrahman &middot; Unreal Engine 5 Game Programmer</span>
+      <a href="index.html#projects" class="footer-top-btn">&larr; Projects</a>
+    </div>
   </footer>
   <script src="script.js"></script>
 </body>

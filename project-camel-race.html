@@ -6,26 +6,45 @@
   <title>Camel Race - Maged Ahmed Abdelrahman | Game Programmer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/chinese-rocks" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/redemption" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cv.css">
-  <style>
-    .project-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.75rem; font-size: 0.95rem; color: var(--muted, #b8b0a2); }
-    .project-main-image { width: 100%; border-radius: 8px; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); }
-    .project-trailer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: 2rem; }
-  </style>
 </head>
 <body>
-  <div class="grain"></div>
-  <div class="vignette"></div>
-
-  <header class="site-header">
-    <nav class="nav">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="index.html#projects" class="nav-link">Projects</a>
-      <a href="cv.html" class="nav-link nav-link-cv">View CV</a>
-    </nav>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark">
+        <svg class="brand-revolver" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/><circle cx="32" cy="32" r="4.5" fill="currentColor"/><circle cx="32" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="45.8" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="45.8" cy="40" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="32" cy="48" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18.2" cy="40" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18.2" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        <span>Maged Ahmed</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html#hero" class="nav-link">Home</a>
+        <a href="index.html#about" class="nav-link">Biography</a>
+        <a href="index.html#projects" class="nav-link is-active">Projects</a>
+        <a href="index.html#skills" class="nav-link">Skills</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="cv.html" class="header-cta">CV</a>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2.2"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2.2"/><line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2.2"/></svg>
+      </button>
+    </div>
   </header>
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Site menu">
+    <button class="mobile-drawer-close" type="button" id="drawer-close" aria-label="Close menu">&times;</button>
+    <ul class="mobile-drawer-list">
+      <li><a href="index.html#hero"><span>Home</span></a></li>
+      <li><a href="index.html#about"><span>Biography</span></a></li>
+      <li><a href="index.html#projects"><span>Projects</span></a></li>
+      <li><a href="index.html#skills"><span>Skills &amp; Record</span></a></li>
+      <li><a href="index.html#contact"><span>Contact</span></a></li>
+      <li><a href="cv.html" style="color: var(--ochre);"><span>View CV</span></a></li>
+    </ul>
+  </div>
 
   <main class="cv-main">
     <div class="cv-container">
@@ -50,7 +69,7 @@
       <section class="cv-section">
         <h2 class="cv-section-title">Race Flow &amp; 7 Gift Actions</h2>
         <ul class="cv-list">
-          <li><strong>Structured Round Lifecycle:</strong> Four-phase loop (<em>Entries Open</em> &rarr; <em>Countdown</em> &rarr; <em>Racing</em> &rarr; <em>Results</em> podium) supporting 1&ndash;10 configurable laps, racer lookup by `#number` or viewer name, and automatic round resets.</li>
+          <li><strong>Structured Round Lifecycle:</strong> Four-phase loop (<em>Entries Open</em> &rarr; <em>Countdown</em> &rarr; <em>Racing</em> &rarr; <em>Results</em> podium) supporting 1&ndash;10 configurable laps, racer lookup by <code>#number</code> or viewer name, and automatic round resets.</li>
           <li><strong>7 Audience Gift Actions:</strong> <em>Speed Boost</em> (1.35&times;), <em>Max Speed</em> (2.25&times;), <em>Stop Leader</em> (halts 1st place), <em>Sandstorm</em> (0.75&times; global slowdown except owner), <em>Bugatti Tow</em> (dispatches one of 12 circulating patrol cars through 8 track gates to hook and pull the camel at 1.55&times;), <em>Giant</em> (2&times; scale + 1.2&times; speed), and <em>Silver Wings</em> (one-lap flight curve with dedicated dual-flight framing).</li>
         </ul>
       </section>
@@ -58,22 +77,25 @@
       <section class="cv-section">
         <h2 class="cv-section-title">Technical Architecture</h2>
         <ul class="cv-list">
-          <li><strong>Built-In HTTP Webhook Server (`CamelWebhook`):</strong> Embedded Unreal `HTTPServer` listening on `127.0.0.1:8765` with Bearer token auth and 6 JSON routes (`/v1/status`, `/v1/gifts`, `/v1/round/start`, `/v1/round/reset`, `/v1/round/laps`, `/v1/stream/top-gifter`), including in-memory `EventId` deduplication across round resets.</li>
-          <li><strong>Race Director (`ARaceDirector`):</strong> Owns spline-projected distance tracking, tie-breaking by crossing time and lane, action queues, and live standings projected to both a Canvas race tracker and in-world Slate stadium leaderboards.</li>
+          <li><strong>Built-In HTTP Webhook Server (<code>CamelWebhook</code>):</strong> Embedded Unreal <code>HTTPServer</code> listening on <code>127.0.0.1:8765</code> with Bearer token auth and 6 JSON routes (<code>/v1/status</code>, <code>/v1/gifts</code>, <code>/v1/round/start</code>, <code>/v1/round/reset</code>, <code>/v1/round/laps</code>, <code>/v1/stream/top-gifter</code>), including in-memory <code>EventId</code> deduplication across round resets.</li>
+          <li><strong>Race Director (<code>ARaceDirector</code>):</strong> Owns spline-projected distance tracking, tie-breaking by crossing time and lane, action queues, and live standings projected to both a Canvas race tracker and in-world Slate stadium leaderboards.</li>
           <li><strong>Procedural Arena &amp; Niagara VFX:</strong> Runtime-built oval spline, track surfaces, stadium, crowd instances, hoof dust/imprints, Niagara sandstorm, and giant reveal effects.</li>
-          <li><strong>Python Control App &amp; QA:</strong> Built a standalone Python/Tkinter operator app (`CamelRaceControl.pyw`) to simulate viewer registration, batch-spawn test racers, trigger gifts, and verify webhook deduplication, alongside 500-viewer smoke tests.</li>
+          <li><strong>Python Control App &amp; QA:</strong> Built a standalone Python/Tkinter operator app (<code>CamelRaceControl.pyw</code>) to simulate viewer registration, batch-spawn test racers, trigger gifts, and verify webhook deduplication, alongside 500-viewer smoke tests.</li>
         </ul>
       </section>
 
       <div class="project-trailer-row">
-        <span style="color: var(--muted, #b8b0a2); font-size: 0.95rem;">Gameplay Trailer</span>
-        <a href="https://youtu.be/6lDEno3KX3k?si=9vCZ0tCQtH0Hn0AK" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Trailer on YouTube</a>
+        <span>Gameplay Trailer</span>
+        <a href="https://youtu.be/6lDEno3KX3k?si=9vCZ0tCQtH0Hn0AK" target="_blank" rel="noopener noreferrer" class="btn-rdr-outline">Watch Trailer on YouTube</a>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; Maged Ahmed Abdelrahman | Game Programmer</p>
+    <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; Maged Ahmed Abdelrahman &middot; Unreal Engine 5 Game Programmer</span>
+      <a href="index.html#projects" class="footer-top-btn">&larr; Projects</a>
+    </div>
   </footer>
   <script src="script.js"></script>
 </body>
